@@ -19,18 +19,18 @@ type AboutFrontmatter = {
 function Table({
   title,
   rows,
-  columns,
+  className,
 }: {
   title: string;
   rows: Row[];
-  columns: string;
+  className: string;
 }) {
   return (
-    <section className={`${styles.table} tabular`}>
+    <section className={`${styles.table} ${className} tabular`}>
       <h2 className={styles.heading}>{title}</h2>
       <ul>
         {rows.map((row, i) => (
-          <li key={i} className={styles.row} style={{ gridTemplateColumns: columns }}>
+          <li key={i} className={styles.row}>
             {row.map((cell, j) => (
               <span key={j}>{cell}</span>
             ))}
@@ -56,9 +56,9 @@ export default function AboutPage() {
         <Table
           title="Utmerkelser & nominasjoner"
           rows={frontmatter.awards ?? []}
-          columns="1.5fr 1fr 1fr"
+          className={styles.awards}
         />
-        <Table title="CV" rows={frontmatter.cv ?? []} columns="1fr 2fr 1fr" />
+        <Table title="CV" rows={frontmatter.cv ?? []} className={styles.cv} />
       </div>
     </main>
   );

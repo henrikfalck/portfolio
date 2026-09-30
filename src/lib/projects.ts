@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { cache } from "react";
 import { getFrontmatter } from "next-mdx-remote-client/utils";
 
 export const PROJECTS_DIR = path.join(process.cwd(), "content/projects");
@@ -60,12 +61,13 @@ function readProject(slug: string): Project {
   };
 }
 
-export function getProjects(): Project[] {
-  return readdirSync(PROJECTS_DIR, { withFileTypes: true })
+/** Leser alle prosjekter én gang per render */
+export const getProjects = cache((): Project[] =>
+  readdirSync(PROJECTS_DIR, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => readProject(entry.name))
-    .sort((a, b) => b.order - a.order);
-}
+    .sort((a, b) => b.order - a.order),
+);
 
 export function getProject(slug: string): Project | undefined {
   return getProjects().find((project) => project.slug === slug);

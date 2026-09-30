@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
 import rehypeUnwrapImages from "rehype-unwrap-images";
 import { Media } from "@/components/Media";
-import { ProjectCard } from "@/components/ProjectCard";
-import { getMdxComponents } from "@/components/mdx";
+import { getMdxComponents } from "@/components/MdxComponents";
+import { ProjectGrid } from "@/components/ProjectGrid";
 import { getProject, getProjects, getRelatedProjects, mediaUrl } from "@/lib/projects";
 import styles from "./page.module.css";
 
@@ -68,12 +68,10 @@ export default async function CasePage(props: PageProps<"/prosjekter/[slug]">) {
       </div>
 
       {related.length > 0 && (
-        <section className={styles.related}>
-          <h2 className={styles.relatedTitle}>Lignende prosjekter</h2>
-          {related.map((p) => (
-            <ProjectCard key={p.slug} project={{ ...p, size: "medium" }} />
-          ))}
-        </section>
+        <ProjectGrid
+          title="Lignende prosjekter"
+          projects={related.map((p) => ({ ...p, size: "medium" }))}
+        />
       )}
     </main>
   );

@@ -29,7 +29,6 @@
 }
 
 .heading {
-  font: inherit;
   text-transform: uppercase;
 }
 
@@ -38,6 +37,14 @@
   column-gap: 8px;
   padding: 4px 0;
   border-bottom: 1px solid var(--color-navigation);
+}
+
+.awards .row {
+  grid-template-columns: 1.5fr 1fr 1fr;
+}
+
+.cv .row {
+  grid-template-columns: 1fr 2fr 1fr;
 }
 
 @media (max-width: 1023px) {

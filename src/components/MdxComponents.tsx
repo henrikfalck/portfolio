@@ -1,7 +1,7 @@
 import type { MDXComponents } from "next-mdx-remote-client/rsc";
 import type { ReactNode } from "react";
 import { Media } from "./Media";
-import styles from "./mdx.module.css";
+import styles from "./MdxComponents.module.css";
 
 /**
  * Case-galleriet. Alt utenfor <Row> går i full bredde.

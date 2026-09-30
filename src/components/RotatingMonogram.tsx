@@ -1,0 +1,202 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+const MODEL_URL = "/models/h-monogram.obj";
+export const START_ANGLE = -0.15;
+
+export type RotatingMonogramProps = {
+  className?: string;
+  /** Sekunder per hele omdreining. Standard matcher tempoet i H_2.mp4. */
+  secondsPerTurn?: number;
+  /** Stopper rotasjonen (vinkelen beholdes). */
+  paused?: boolean;
+  /** Overstyrer vinkelen (radianer) – nyttig for testing og stillbilder. */
+  angle?: number;
+  /** Hvor bratt flatene mørkner når de vender seg bort fra kamera. */
+  falloff?: number;
+  /** Lysstyrke på flater som vender mot kamera (over 1 = brenner ut til hvitt). */
+  exposure?: number;
+  /** Mørkeste tone, som andel av fargen (0–1). */
+  shadow?: number;
+  /** Lyseste farge – bør matche bakgrunnen så forsiden «forsvinner». */
+  color?: string;
+  /** Kalles med gjeldende vinkel hver frame (for testsiden). */
+  onAngleChange?: (angle: number) => void;
+};
+
+/**
+ * H-en fra HFM-monogrammet i 3D, roterende rundt Y-aksen.
+ * three.js lastes først i nettleseren, og animasjonen pauses når
+ * elementet er utenfor skjermen. Respekterer prefers-reduced-motion.
+ */
+export function RotatingMonogram({
+  className,
+  secondsPerTurn = 16.67,
+  paused = false,
+  angle,
+  falloff = 4,
+  exposure = 1.15,
+  shadow = 0.3,
+  color = "#fafaf8",
+  onAngleChange,
+}: RotatingMonogramProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  // Props leses via ref i animasjonsløkka, så scenen ikke bygges på nytt.
+  const props = useRef({ secondsPerTurn, paused, angle, falloff, exposure, shadow, color, onAngleChange });
+  useEffect(() => {
+    props.current = { secondsPerTurn, paused, angle, falloff, exposure, shadow, color, onAngleChange };
+  });
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    let disposed = false;
+    let cleanup = () => {};
+
+    (async () => {
+      const THREE = await import("three");
+      const { OBJLoader } = await import("three/examples/jsm/loaders/OBJLoader.js");
+      if (disposed) return;
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 0);
+      container.appendChild(renderer.domElement);
+      renderer.domElement.style.display = "block";
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(30, 1, 1, 200);
+
+      // Lyset følger kamera: flater som vender mot deg brenner ut til
+      // bakgrunnsfargen, og mørkner bratt mot grått – som i H_2.mp4.
+      const material = new THREE.ShaderMaterial({
+        uniforms: {
+          uColor: { value: new THREE.Color() },
+          uFalloff: { value: 4 },
+          uExposure: { value: 1 },
+          uShadow: { value: 0.3 },
+        },
+        vertexShader: /* glsl */ `
+          varying vec3 vNormal;
+          void main() {
+            vNormal = normalize(normalMatrix * normal);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: /* glsl */ `
+          uniform vec3 uColor;
+          uniform float uFalloff;
+          uniform float uExposure;
+          uniform float uShadow;
+          varying vec3 vNormal;
+          void main() {
+            vec3 n = normalize(vNormal) * (gl_FrontFacing ? 1.0 : -1.0);
+            float facing = max(dot(n, normalize(vec3(0.12, 0.05, 1.0))), 0.0);
+            float light = clamp(pow(facing, uFalloff) * uExposure, 0.0, 1.0);
+            gl_FragColor = vec4(uColor * mix(uShadow, 1.0, light), 1.0);
+          }
+        `,
+      });
+      const pivot = new THREE.Group();
+      scene.add(pivot);
+
+      const obj = await new OBJLoader().loadAsync(MODEL_URL);
+      if (disposed) {
+        renderer.dispose();
+        return;
+      }
+      obj.traverse((child) => {
+        if (child instanceof THREE.Mesh) child.material = material;
+      });
+      pivot.add(obj);
+
+      // Tilpass kameraavstand så H-en (inkl. rotasjon) alltid får plass.
+      const size = new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3());
+      const radius = Math.hypot(size.x, size.z) / 2;
+      const fit = (aspect: number) => {
+        const vFov = THREE.MathUtils.degToRad(camera.fov);
+        const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+        const distY = size.y / 2 / Math.tan(vFov / 2);
+        const distX = radius / Math.tan(hFov / 2);
+        camera.position.z = Math.max(distX, distY) * 1.08 + radius;
+      };
+
+      const render = () => {
+        const p = props.current;
+        material.uniforms.uFalloff.value = p.falloff;
+        material.uniforms.uExposure.value = p.exposure;
+        material.uniforms.uShadow.value = p.shadow;
+        // Uten fargekonvertering, så fargen blir nøyaktig lik CSS-bakgrunnen.
+        material.uniforms.uColor.value.set(p.color).convertLinearToSRGB();
+        renderer.render(scene, camera);
+      };
+
+      const resize = () => {
+        const { width, height } = container.getBoundingClientRect();
+        if (!width || !height) return;
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        fit(camera.aspect);
+        camera.updateProjectionMatrix();
+        render();
+      };
+      const resizeObserver = new ResizeObserver(resize);
+      resizeObserver.observe(container);
+
+      let visible = true;
+      const intersectionObserver = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+      });
+      intersectionObserver.observe(container);
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      // Start i vinkelen videoen åpner med (rett forfra ved t≈0,4 s).
+      pivot.rotation.y = START_ANGLE;
+      let frame = 0;
+      let last = performance.now();
+
+      const tick = (now: number) => {
+        frame = requestAnimationFrame(tick);
+        const dt = Math.min((now - last) / 1000, 0.1);
+        last = now;
+        if (!visible) return;
+        const p = props.current;
+        if (p.angle !== undefined) {
+          pivot.rotation.y = p.angle;
+        } else if (reducedMotion.matches) {
+          pivot.rotation.y = 0.6;
+        } else if (!p.paused) {
+          pivot.rotation.y += ((Math.PI * 2) / p.secondsPerTurn) * dt;
+        }
+        p.onAngleChange?.(pivot.rotation.y);
+        render();
+      };
+
+      resize();
+      frame = requestAnimationFrame(tick);
+
+      cleanup = () => {
+        cancelAnimationFrame(frame);
+        resizeObserver.disconnect();
+        intersectionObserver.disconnect();
+        obj.traverse((child) => {
+          if (child instanceof THREE.Mesh) child.geometry.dispose();
+        });
+        material.dispose();
+        renderer.dispose();
+        renderer.domElement.remove();
+      };
+    })();
+
+    return () => {
+      disposed = true;
+      cleanup();
+    };
+  }, []);
+
+  return <div ref={containerRef} className={className} aria-hidden />;
+}
