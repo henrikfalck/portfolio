@@ -1,0 +1,43 @@
+import { Monogram } from "./Monogram";
+import styles from "./Footer.module.css";
+
+const buildTime = new Date(process.env.BUILD_TIME ?? Date.now());
+
+const formatted = new Intl.DateTimeFormat("nb-NO", {
+  timeZone: "Europe/Oslo",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+})
+  .format(buildTime)
+  .replace(",", "");
+
+export function Footer() {
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.text}>
+        <div className={styles.group}>
+          <p>© {buildTime.getFullYear()} Henrik Falck Mentzoni</p>
+          <p>Ingen cookies i bruk på denne siden.</p>
+        </div>
+        <p>
+          Satt i{" "}
+          <a href="https://abcdinamo.com/typefaces/areal" className={styles.underline}>
+            ABC Areal
+          </a>
+          .
+        </p>
+        <div className={styles.group}>
+          <p className={styles.muted}>Sist oppdatert</p>
+          <p className="mono">
+            <time dateTime={buildTime.toISOString()}>{formatted}</time>
+          </p>
+        </div>
+      </div>
+      <Monogram className={styles.monogram} />
+    </footer>
+  );
+}

@@ -1,0 +1,26 @@
+.anchor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.label {
+  display: block;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  color: var(--color-background);
+  white-space: nowrap;
+}
+
+.link {
+  padding-right: 4px;
+  background: var(--color-primary);
+}
+
+.wip {
+  background: var(--color-navigation);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+}

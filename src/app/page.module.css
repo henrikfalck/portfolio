@@ -1,0 +1,32 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  padding: 0 var(--page-padding) var(--page-padding);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--section-gap);
+}
+
+.mark {
+  grid-column: 1 / -1;
+  width: min(553px, 100%);
+  aspect-ratio: 1;
+}
+
+.lead {
+  grid-column: 1 / span 9;
+  font-size: var(--text-5xl);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-black);
+}
+
+@media (max-width: 1023px) {
+  .lead {
+    grid-column: 1 / -1;
+  }
+}

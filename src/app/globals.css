@@ -1,0 +1,109 @@
+:root {
+  /* Farger (Figma-variabler) */
+  --color-primary: #1e1e1c;
+  --color-background: #fafaf8;
+  --color-secondary: #f2f2ef;
+  --color-tertiary: #e6e6e2;
+  --color-tertiary-semi: rgba(230, 230, 226, 0.4);
+  --color-surface: rgba(230, 230, 226, 0.8);
+  --color-navigation: rgba(58, 58, 54, 0.8);
+  --color-black: #000;
+
+  /* Typografi */
+  --font-family: var(--font-areal), system-ui, sans-serif;
+  --text-base: 16px;
+  --text-xl: 20px;
+  --text-4xl: 36px;
+  --text-5xl: 44px;
+
+  /* Layout */
+  --page-padding: 48px;
+  --gutter: 16px;
+  --section-gap: 35px;
+  --blur: blur(2px);
+  --radius-media: 2px;
+  --radius-tag: 4px;
+  --radius-full: 9999px;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --page-padding: 24px;
+  }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --page-padding: 16px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+  color: var(--color-primary);
+  font-family: var(--font-family);
+  font-size: var(--text-base);
+  line-height: 1.45;
+  font-feature-settings: "ss04" 1, "ss05" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ABC Areal har en MONO-akse: 0 = proporsjonal, 50 = semi mono, 100 = mono */
+.mono {
+  font-variation-settings: "MONO" 100;
+}
+
+.semi-mono {
+  font-variation-settings: "MONO" 50;
+}
+
+.tabular {
+  font-feature-settings: "ss04" 1, "ss05" 1, "lnum" 1, "tnum" 1;
+}
+
+/* Egen musepeker over prosjektkort, se CursorLabel */
+@media (hover: hover) and (pointer: fine) {
+  [data-cursor] {
+    cursor: none;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

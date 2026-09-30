@@ -1,0 +1,13 @@
+.natural {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-media);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
