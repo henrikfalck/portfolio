@@ -6,6 +6,13 @@
   min-width: 0;
 }
 
+/* Kun lenkede kort – WIP-kort er en <div> */
+a.card:hover .title,
+a.card:focus-visible .title {
+  text-decoration: underline;
+  text-decoration-skip-ink: auto;
+}
+
 /* 8-kolonners grid på desktop */
 .large {
   grid-column: span 5;
