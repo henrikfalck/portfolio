@@ -5,7 +5,7 @@ import rehypeUnwrapImages from "rehype-unwrap-images";
 import { Media } from "@/components/Media";
 import { getMdxComponents } from "@/components/MdxComponents";
 import { ProjectGrid } from "@/components/ProjectGrid";
-import { getProject, getProjects, getRelatedProjects, mediaUrl } from "@/lib/projects";
+import { getProject, getProjects, getRelatedProjects } from "@/lib/projects";
 import styles from "./page.module.css";
 
 export const dynamicParams = false;
@@ -32,7 +32,14 @@ export default async function CasePage(props: PageProps<"/prosjekter/[slug]">) {
   return (
     <main className={styles.main}>
       <div className={styles.hero}>
-        <Media slug={slug} src={project.hero ?? project.cover} alt="" fill sizes="100vw" />
+        <Media
+          slug={slug}
+          src={project.hero ?? project.cover}
+          alt=""
+          fill
+          sizes="100vw"
+          priority
+        />
       </div>
 
       <header className={styles.intro}>
@@ -50,8 +57,7 @@ export default async function CasePage(props: PageProps<"/prosjekter/[slug]">) {
             <ul className={styles.logos}>
               {project.awards.map((award) => (
                 <li key={award.name}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={mediaUrl(slug, award.logo)} alt={award.name} title={award.name} />
+                  <Media slug={slug} src={award.logo} alt={award.name} sizes="48px" />
                 </li>
               ))}
             </ul>

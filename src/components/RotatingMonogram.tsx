@@ -1,6 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import {
+  type DitherAlgorithm,
+  type DitherSettings,
+  FIGMA_DITHER,
+  ditherFragmentShader,
+  ditherVertexShader,
+  getDitherTile,
+} from "@/lib/dither";
 
 const MODEL_URL = "/models/h-monogram.obj";
 export const START_ANGLE = -0.15;
@@ -21,6 +29,11 @@ export type RotatingMonogramProps = {
   shadow?: number;
   /** Lyseste farge – bør matche bakgrunnen så forsiden «forsvinner». */
   color?: string;
+  /**
+   * Dither-effekt oppå 3D-bildet (Figma «Rectangle 55»). Standard er
+   * Figma-verdiene; delvise innstillinger flettes inn, `false` skrur av.
+   */
+  dither?: Partial<DitherSettings> | false;
   /** Kalles med gjeldende vinkel hver frame (for testsiden). */
   onAngleChange?: (angle: number) => void;
 };
@@ -39,13 +52,16 @@ export function RotatingMonogram({
   exposure = 1.15,
   shadow = 0.3,
   color = "#fafaf8",
+  dither,
   onAngleChange,
 }: RotatingMonogramProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   // Props leses via ref i animasjonsløkka, så scenen ikke bygges på nytt.
-  const props = useRef({ secondsPerTurn, paused, angle, falloff, exposure, shadow, color, onAngleChange });
+  const ditherSettings = dither === false ? null : { ...FIGMA_DITHER, ...dither };
+  const current = { secondsPerTurn, paused, angle, falloff, exposure, shadow, color, dither: ditherSettings, onAngleChange };
+  const props = useRef(current);
   useEffect(() => {
-    props.current = { secondsPerTurn, paused, angle, falloff, exposure, shadow, color, onAngleChange };
+    props.current = current;
   });
 
   useEffect(() => {
@@ -101,6 +117,45 @@ export function RotatingMonogram({
           }
         `,
       });
+      // Dither: scenen tegnes til en tekstur, og et fullskjermpass ditherer den.
+      const target = new THREE.WebGLRenderTarget(1, 1, { samples: 4 });
+      const ditherScene = new THREE.Scene();
+      const ditherCamera = new THREE.Camera();
+      const ditherMaterial = new THREE.ShaderMaterial({
+        uniforms: {
+          uInput: { value: target.texture },
+          uTile: { value: null as InstanceType<typeof THREE.DataTexture> | null },
+          uResolution: { value: new THREE.Vector2() },
+          uPixelSize: { value: 1 },
+          uTileSize: { value: 1 },
+          uLevels: { value: 2 },
+          uBright: { value: 0 },
+          uContrast: { value: 1 },
+          uMono: { value: true },
+          uMonoColor: { value: new THREE.Vector3(1, 1, 1) },
+        },
+        vertexShader: ditherVertexShader,
+        fragmentShader: ditherFragmentShader,
+        blending: THREE.NoBlending,
+        depthTest: false,
+        depthWrite: false,
+      });
+      ditherScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), ditherMaterial));
+
+      const tiles = new Map<DitherAlgorithm, InstanceType<typeof THREE.DataTexture>>();
+      const tileFor = (algorithm: DitherAlgorithm) => {
+        let texture = tiles.get(algorithm);
+        if (!texture) {
+          const tile = getDitherTile(algorithm);
+          texture = new THREE.DataTexture(tile.data, tile.size, tile.size, THREE.RedFormat, THREE.FloatType);
+          texture.magFilter = texture.minFilter = THREE.NearestFilter;
+          texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+          texture.needsUpdate = true;
+          tiles.set(algorithm, texture);
+        }
+        return texture;
+      };
+
       const pivot = new THREE.Group();
       scene.add(pivot);
 
@@ -132,13 +187,39 @@ export function RotatingMonogram({
         material.uniforms.uShadow.value = p.shadow;
         // Uten fargekonvertering, så fargen blir nøyaktig lik CSS-bakgrunnen.
         material.uniforms.uColor.value.set(p.color).convertLinearToSRGB();
+
+        const d = p.dither;
+        renderer.domElement.style.mixBlendMode = d ? "multiply" : "";
+        if (!d) {
+          renderer.setRenderTarget(null);
+          renderer.render(scene, camera);
+          return;
+        }
+        const u = ditherMaterial.uniforms;
+        const tile = tileFor(d.algorithm);
+        u.uTile.value = tile;
+        u.uTileSize.value = tile.image.width;
+        u.uResolution.value.set(target.width, target.height);
+        u.uPixelSize.value = Math.max(1, Math.round(d.pixelSize * renderer.getPixelRatio()));
+        u.uLevels.value = d.levels;
+        u.uBright.value = (d.brightness - 100) / 200;
+        u.uContrast.value = d.contrast;
+        u.uMono.value = d.mono;
+        u.uMonoColor.value.set(d.monoColor.r, d.monoColor.g, d.monoColor.b);
+
+        renderer.setRenderTarget(target);
+        renderer.clear();
         renderer.render(scene, camera);
+        renderer.setRenderTarget(null);
+        renderer.render(ditherScene, ditherCamera);
       };
 
       const resize = () => {
         const { width, height } = container.getBoundingClientRect();
         if (!width || !height) return;
         renderer.setSize(width, height, false);
+        const buffer = renderer.getDrawingBufferSize(new THREE.Vector2());
+        target.setSize(buffer.x, buffer.y);
         camera.aspect = width / height;
         fit(camera.aspect);
         camera.updateProjectionMatrix();
@@ -187,6 +268,9 @@ export function RotatingMonogram({
           if (child instanceof THREE.Mesh) child.geometry.dispose();
         });
         material.dispose();
+        target.dispose();
+        ditherMaterial.dispose();
+        tiles.forEach((texture) => texture.dispose());
         renderer.dispose();
         renderer.domElement.remove();
       };

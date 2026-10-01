@@ -16,10 +16,12 @@ type MediaProps = {
   fill?: boolean;
   sizes?: string;
   className?: string;
+  /** Last med en gang og høy prioritet – bruk på LCP-bildet øverst på siden */
+  priority?: boolean;
 };
 
 /** Bilde, GIF eller video fra en prosjektmappe */
-export function Media({ slug, src, alt = "", fill, sizes, className }: MediaProps) {
+export function Media({ slug, src, alt = "", fill, sizes, className, priority }: MediaProps) {
   const url = mediaUrl(slug, src);
   const classes = [fill ? styles.fill : styles.natural, className].filter(Boolean).join(" ");
 
@@ -38,10 +40,19 @@ export function Media({ slug, src, alt = "", fill, sizes, className }: MediaProp
   }
 
   const unoptimized = UNOPTIMIZED.test(src);
+  const loading = priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {};
 
   if (fill) {
     return (
-      <Image className={classes} src={url} alt={alt} fill sizes={sizes} unoptimized={unoptimized} />
+      <Image
+        className={classes}
+        src={url}
+        alt={alt}
+        fill
+        sizes={sizes}
+        unoptimized={unoptimized}
+        {...loading}
+      />
     );
   }
 
@@ -56,6 +67,7 @@ export function Media({ slug, src, alt = "", fill, sizes, className }: MediaProp
       height={height}
       sizes={sizes ?? "(max-width: 1023px) 100vw, 1344px"}
       unoptimized={unoptimized}
+      {...loading}
     />
   );
 }

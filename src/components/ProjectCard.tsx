@@ -3,7 +3,7 @@ import { Media } from "./Media";
 import type { Project } from "@/lib/projects";
 import styles from "./ProjectCard.module.css";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, priority }: { project: Project; priority?: boolean }) {
   const content = (
     <>
       <div className={styles.media}>
@@ -13,6 +13,7 @@ export function ProjectCard({ project }: { project: Project }) {
           alt=""
           fill
           sizes="(max-width: 1023px) 100vw, 60vw"
+          priority={priority}
         />
       </div>
       <div className={styles.meta}>

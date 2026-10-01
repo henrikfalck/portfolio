@@ -46,3 +46,15 @@ next-env.d.ts
 # testsider og referansefiler – kun lokalt
 /public/test
 /src/app/test
+
+# AI-verktøy og lokale skills (installeres per maskin)
+/.agents/
+/.claude/
+skills-lock.json
+
+# editor og OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+*.log

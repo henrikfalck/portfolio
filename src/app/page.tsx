@@ -12,7 +12,7 @@ export default function Home() {
           Identitets- og skriftdesigner med fokus på design som et håndverk og verktøy.
         </h1>
       </section>
-      <ProjectGrid projects={getProjects()} />
+      <ProjectGrid projects={getProjects()} priorityFirst />
     </main>
   );
 }
