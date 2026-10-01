@@ -113,3 +113,9 @@ svg {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Mørke sider (404) farger hele body, så header og footer går i ett */
+body:has([data-theme="dark"]) {
+  background: var(--color-black);
+  color: var(--color-secondary);
+}
