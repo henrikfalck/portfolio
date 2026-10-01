@@ -1,9 +1,19 @@
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  /* Headeren er gjennomsiktig – klikk går gjennom til innholdet under, unntatt på pillene */
+  pointer-events: none;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 18px;
   padding: 20px var(--page-padding);
+}
+
+.identity,
+.nav {
+  pointer-events: auto;
 }
 
 .identity {
@@ -18,7 +28,6 @@
   flex-shrink: 0;
   background: var(--color-surface);
   backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
   border-radius: var(--radius-full);
   color: var(--color-primary);
 }
@@ -40,6 +49,18 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: opacity 200ms ease;
+}
+
+.name[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name {
+    transition: none;
+  }
 }
 
 .nav {
