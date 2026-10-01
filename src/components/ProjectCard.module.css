@@ -47,14 +47,13 @@
   left: 8px;
   padding: 4px;
   border-radius: var(--radius-tag);
-  background: var(--color-tertiary-semi);
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
+  background: var(--color-surface);
   line-height: 1;
 }
 
 /* Midlertidig: nettbrett og mobil justeres når Figma-rammene er oppdatert */
 @media (max-width: 1023px) {
+
   .large,
   .medium,
   .small {
