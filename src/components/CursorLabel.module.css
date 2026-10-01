@@ -22,5 +22,4 @@
 .wip {
   background: var(--color-navigation);
   backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
 }
