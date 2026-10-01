@@ -31,7 +31,7 @@ export function Footer() {
           .
         </p>
         <div className={styles.group}>
-          <p className={styles.muted}>Sist oppdatert</p>
+          <p className={styles.muted}>&uarr; Sist oppdatert</p>
           <p className="mono">
             <time dateTime={buildTime.toISOString()}>{formatted}</time>
           </p>
