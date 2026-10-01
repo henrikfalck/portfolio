@@ -53,11 +53,11 @@ export default function AboutPage() {
         <MDXRemote source={strippedSource} />
       </div>
       <div className={styles.tables}>
-        <Table
+        {/* <Table
           title="Utmerkelser & nominasjoner"
           rows={frontmatter.awards ?? []}
           className={styles.awards}
-        />
+        /> */}
         <Table title="CV" rows={frontmatter.cv ?? []} className={styles.cv} />
       </div>
     </main>
