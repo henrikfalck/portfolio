@@ -25,12 +25,14 @@ type FigureProps = {
   alt?: string;
   caption?: string;
   sizes?: string;
+  width?: number;
+  height?: number;
 };
 
-function Figure({ slug, src, alt, caption, sizes }: FigureProps) {
+function Figure({ slug, caption, ...media }: FigureProps) {
   return (
     <figure className={styles.figure}>
-      <Media slug={slug} src={src} alt={alt} sizes={sizes} />
+      <Media slug={slug} {...media} />
       {caption && (
         <figcaption className={styles.caption}>
           <span aria-hidden>↳</span>

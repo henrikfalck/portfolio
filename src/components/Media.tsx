@@ -6,10 +6,11 @@ import styles from "./Media.module.css";
 
 const VIDEO = /\.(mp4|webm|mov)$/i;
 const UNOPTIMIZED = /\.(gif|svg)$/i;
+const REMOTE = /^https?:\/\//i;
 
 type MediaProps = {
   slug: string;
-  /** Filnavn i prosjektmappen */
+  /** Filnavn i prosjektmappen, eller full URL (f.eks. Vercel Blob) */
   src: string;
   alt?: string;
   /** Fyll forelderen (object-fit: cover) i stedet for naturlig størrelse */
@@ -18,11 +19,16 @@ type MediaProps = {
   className?: string;
   /** Last med en gang og høy prioritet – bruk på LCP-bildet øverst på siden */
   priority?: boolean;
+  /** Påkrevd for eksterne bilder som ikke bruker fill – lokale filer måles automatisk */
+  width?: number;
+  height?: number;
 };
 
 /** Bilde, GIF eller video fra en prosjektmappe */
-export function Media({ slug, src, alt = "", fill, sizes, className, priority }: MediaProps) {
-  const url = mediaUrl(slug, src);
+export function Media(props: MediaProps) {
+  const { slug, src, alt = "", fill, sizes, className, priority } = props;
+  const remote = REMOTE.test(src);
+  const url = remote ? src : mediaUrl(slug, src);
   const classes = [fill ? styles.fill : styles.natural, className].filter(Boolean).join(" ");
 
   if (VIDEO.test(src)) {
@@ -56,7 +62,7 @@ export function Media({ slug, src, alt = "", fill, sizes, className, priority }:
     );
   }
 
-  const { width, height } = imageSize(readFileSync(mediaPath(slug, src)));
+  const { width, height } = remote ? remoteSize(props) : imageSize(readFileSync(mediaPath(slug, src)));
 
   return (
     <Image
@@ -70,4 +76,11 @@ export function Media({ slug, src, alt = "", fill, sizes, className, priority }:
       {...loading}
     />
   );
+}
+
+function remoteSize({ slug, src, width, height }: MediaProps) {
+  if (!width || !height) {
+    throw new Error(`${slug}: eksternt bilde trenger width og height – ${src}`);
+  }
+  return { width, height };
 }

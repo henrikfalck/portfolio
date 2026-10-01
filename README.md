@@ -56,6 +56,22 @@ related: [fm-grotesk, nsi]          # slugs til lignende prosjekter
 
 Mediefilene kopieres til `public/projects/` automatisk ved `npm run dev` og `npm run build`.
 
+### Store filer (video) i Vercel Blob
+
+Filer over et par titalls MB bør ikke ligge i git. Last dem opp til Vercel Blob
+(Vercel-dashboardet → Storage → Blob) og bruk hele URL-en i stedet for filnavnet:
+
+```mdx
+cover: https://xxxx.public.blob.vercel-storage.com/film.mp4
+
+![Alt-tekst](https://xxxx.public.blob.vercel-storage.com/film.mp4)
+
+<Media src="https://xxxx.public.blob.vercel-storage.com/plakat.jpg" width={2400} height={3000} />
+```
+
+Video og kort-/hero-bilder fungerer uten mer. Eksterne bilder i galleriet trenger
+`width` og `height` (pikselmålene til originalen), siden de ikke kan måles lokalt.
+
 ## Om meg
 
 Tekst og tabeller ligger i `content/om-meg.mdx`.
