@@ -29,7 +29,7 @@ export function ProjectCard({ project, priority, isNew }: ProjectCardProps) {
       </div>
       <div className={styles.meta}>
         <h2 className={styles.title}>
-          {project.client} → {project.description}
+          {project.client} <span className={styles.separator}>→</span> {project.description}
         </h2>
         {project.deliverables.length > 0 && (
           <p className={`${styles.deliverables} semi-mono`}>
@@ -46,14 +46,14 @@ export function ProjectCard({ project, priority, isNew }: ProjectCardProps) {
 
   if (project.wip || !LINK_PROJECTS) {
     return (
-      <div className={className} data-cursor={project.wip ? "wip" : undefined}>
+      <div className={className} data-cursor={project.wip ? "wip" : undefined} data-reveal>
         {content}
       </div>
     );
   }
 
   return (
-    <Link href={`/prosjekter/${project.slug}`} className={className} data-cursor="link">
+    <Link href={`/prosjekter/${project.slug}`} className={className} data-cursor="link" data-reveal>
       {content}
     </Link>
   );
