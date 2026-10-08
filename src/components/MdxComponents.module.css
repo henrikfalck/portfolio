@@ -8,12 +8,12 @@
 .figure {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--unit-100);
 }
 
 .caption {
   display: flex;
-  gap: 4px;
+  gap: var(--unit-50);
   opacity: 0.7;
   line-height: 1.5;
 }

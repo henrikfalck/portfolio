@@ -8,14 +8,14 @@
 
 .label {
   display: block;
-  padding: 2px 8px;
+  padding: var(--unit-25) var(--unit-100);
   border-radius: var(--radius-full);
   color: var(--color-background);
   white-space: nowrap;
 }
 
 .link {
-  padding-right: 4px;
+  padding-right: var(--unit-50);
   background: var(--color-primary);
 }
 

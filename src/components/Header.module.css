@@ -7,8 +7,8 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 18px;
-  padding: 20px var(--page-padding);
+  gap: var(--unit-200);
+  padding: var(--unit-250) var(--page-padding);
 }
 
 .identity,
@@ -19,7 +19,7 @@
 .identity {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--unit-100);
   min-width: 0;
 }
 
@@ -37,7 +37,7 @@
   align-items: center;
   justify-content: center;
   height: 33px;
-  padding: 0 8px;
+  padding: 0 var(--unit-100);
 }
 
 .monogram {
@@ -65,6 +65,6 @@
 
 .nav {
   display: flex;
-  gap: 4px;
-  padding: 4px;
+  gap: var(--unit-50);
+  padding: var(--unit-50);
 }

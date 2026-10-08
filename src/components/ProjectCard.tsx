@@ -1,9 +1,17 @@
 import Link from "next/link";
 import { Media } from "./Media";
+import { Tag } from "./Tag";
 import type { Project } from "@/lib/projects";
 import styles from "./ProjectCard.module.css";
 
-export function ProjectCard({ project, priority }: { project: Project; priority?: boolean }) {
+type ProjectCardProps = {
+  project: Project;
+  priority?: boolean;
+  /** Viser «Nytt prosjekt»-tagg på kortet */
+  isNew?: boolean;
+};
+
+export function ProjectCard({ project, priority, isNew }: ProjectCardProps) {
   const content = (
     <>
       <div className={styles.media}>
@@ -27,6 +35,7 @@ export function ProjectCard({ project, priority }: { project: Project; priority?
         )}
       </div>
       {project.wip && <span className={`${styles.badge} mono`}>WIP</span>}
+      {isNew && !project.wip && <Tag className={styles.newTag}>Nytt prosjekt</Tag>}
     </>
   );
 

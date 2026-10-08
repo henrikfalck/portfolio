@@ -7,14 +7,21 @@ type ProjectGridProps = {
   title?: string;
   /** Første kort er LCP-bildet (forsiden) */
   priorityFirst?: boolean;
+  /** Slug til prosjektet som får «Nytt prosjekt»-taggen */
+  newSlug?: string;
 };
 
-export function ProjectGrid({ projects, title, priorityFirst }: ProjectGridProps) {
+export function ProjectGrid({ projects, title, priorityFirst, newSlug }: ProjectGridProps) {
   return (
     <div className={styles.grid}>
       {title && <h2 className={styles.title}>{title}</h2>}
       {projects.map((project, i) => (
-        <ProjectCard key={project.slug} project={project} priority={priorityFirst && i === 0} />
+        <ProjectCard
+          key={project.slug}
+          project={project}
+          priority={priorityFirst && i === 0}
+          isNew={project.slug === newSlug}
+        />
       ))}
     </div>
   );

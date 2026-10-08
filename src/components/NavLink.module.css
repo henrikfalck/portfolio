@@ -1,7 +1,7 @@
 .link {
   display: flex;
   align-items: center;
-  padding: 0 8px 2px;
+  padding: 0 var(--unit-100) var(--unit-25);
   border-radius: var(--radius-full);
   white-space: nowrap;
 }

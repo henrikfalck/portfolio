@@ -37,7 +37,7 @@ a.card:focus-visible .title {
 .meta {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--unit-100);
 }
 
 .title {
@@ -50,12 +50,19 @@ a.card:focus-visible .title {
 
 .badge {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  padding: 4px;
+  top: var(--unit-100);
+  left: var(--unit-100);
+  padding: var(--unit-50);
   border-radius: var(--radius-tag);
   background: var(--color-surface);
   line-height: 1;
+}
+
+/* Tag-komponenten har egen stil; her er det bare plasseringen */
+.newTag {
+  position: absolute;
+  top: var(--unit-100);
+  left: var(--unit-100);
 }
 
 /* Midlertidig: nettbrett og mobil justeres når Figma-rammene er oppdatert */

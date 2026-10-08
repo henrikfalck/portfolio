@@ -3,23 +3,23 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--section-gap);
-  padding: 48px var(--page-padding) var(--page-padding);
+  padding: var(--unit-500) var(--page-padding) var(--page-padding);
   color: #fff;
 }
 
 .code {
-  font-size: 48px;
+  font-size: var(--text-6xl);
 }
 
 .body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: var(--gutter);
 }
 
 .button {
-  padding: 0 8px 2px;
+  padding: 0 var(--unit-100) var(--unit-25);
   border-radius: var(--radius-full);
   background: var(--color-secondary);
   color: var(--color-black);

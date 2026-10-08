@@ -9,32 +9,58 @@
   --color-navigation: rgba(58, 58, 54, 0.8);
   --color-black: #000;
 
+  /* Units (Figma: Unit/*) – rem, 1rem = 16px */
+  --unit-25: 0.125rem;
+  --unit-50: 0.25rem;
+  --unit-100: 0.5rem;
+  --unit-200: 1.125rem;
+  --unit-250: 1.25rem;
+  --unit-500: 3rem;
+  --unit-full: 9999px;
+
   /* Typografi */
   --font-family: var(--font-areal), system-ui, sans-serif;
-  --text-base: 16px;
-  --text-xl: 20px;
-  --text-4xl: 36px;
-  --text-5xl: 44px;
+  --text-base: 1rem;
+  --text-xl: 1.25rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 2.75rem;
+  --text-6xl: 3rem;
 
-  /* Layout */
-  --page-padding: 48px;
-  --gutter: 16px;
-  --section-gap: 35px;
+  /* Layout (Figma: Layout/*). Verdier som skifter per modus (LG/MD/SM) overstyres under. */
+  --page-padding: 3rem;
+  --grid-columns: 12;
+  --grid-gutter: 1rem;
+  --gutter: 1rem;
+  --default-gutter: 0.5rem;
+  --margin: 2rem;
+  --section-gap: 2.1875rem;
   --blur: blur(4px);
-  --radius-media: 2px;
-  --radius-tag: 4px;
-  --radius-full: 9999px;
+  --radius-media: var(--unit-25);
+  --radius-tag: var(--unit-50);
+  --radius-full: var(--unit-full);
+
+  /* Avstander i designet som ikke er en Figma-unit */
+  --space-3: 0.1875rem;
+  --space-12: 0.75rem;
+  --space-24: 1.5rem;
+  --space-30: 1.875rem;
 }
 
+/* Figma-modus MD */
 @media (max-width: 1023px) {
   :root {
-    --page-padding: 24px;
+    --unit-200: 1rem;
+    --page-padding: 1.5rem;
+    --grid-columns: 8;
   }
 }
 
+/* Figma-modus SM */
 @media (max-width: 599px) {
   :root {
-    --page-padding: 16px;
+    --page-padding: 1rem;
+    --grid-columns: 4;
+    --grid-gutter: 0.5rem;
   }
 }
 

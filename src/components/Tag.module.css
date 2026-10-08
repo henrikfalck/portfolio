@@ -1,0 +1,11 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--unit-50);
+  border-radius: var(--radius-tag);
+  background: var(--color-background);
+  color: var(--color-primary);
+  line-height: 1;
+  white-space: nowrap;
+}
