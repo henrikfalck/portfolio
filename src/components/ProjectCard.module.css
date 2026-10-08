@@ -44,6 +44,10 @@ a.card:focus-visible .title {
   line-height: 1;
 }
 
+.separator {
+  color: var(--color-navigation)
+}
+
 .deliverables {
   opacity: 0.7;
 }
