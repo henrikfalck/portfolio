@@ -11,6 +11,15 @@ export const metadata: Metadata = {
     template: "%s – Henrik Falck Mentzoni",
   },
   description: "Identitets- og skriftdesigner med fokus på design som et håndverk og verktøy.",
+  // Delingsbildet hentes fra app/opengraph-image.jpg (+ .alt.txt)
+  openGraph: {
+    type: "website",
+    siteName: "Henrik Falck Mentzoni",
+    locale: "nb_NO",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
