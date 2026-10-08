@@ -4,6 +4,9 @@ import { Tag } from "./Tag";
 import type { Project } from "@/lib/projects";
 import styles from "./ProjectCard.module.css";
 
+/** Sett til true for å lenke kortene til prosjektsidene */
+const LINK_PROJECTS: boolean = false;
+
 type ProjectCardProps = {
   project: Project;
   priority?: boolean;
@@ -41,9 +44,9 @@ export function ProjectCard({ project, priority, isNew }: ProjectCardProps) {
 
   const className = `${styles.card} ${styles[project.size]}`;
 
-  if (project.wip) {
+  if (project.wip || !LINK_PROJECTS) {
     return (
-      <div className={className} data-cursor="wip">
+      <div className={className} data-cursor={project.wip ? "wip" : undefined}>
         {content}
       </div>
     );
