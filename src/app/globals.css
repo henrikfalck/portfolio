@@ -44,6 +44,14 @@
   --space-12: 0.75rem;
   --space-24: 1.5rem;
   --space-30: 1.875rem;
+
+  /* Motion – én easing og én varighet for hele siden */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --motion-duration: 700ms;
+  --motion-distance: 1rem;
+  --motion-stagger: 90ms;
+  --page-fade-out: 150ms;
+  --page-fade-in: 300ms;
 }
 
 /* Figma-modus MD */
@@ -144,4 +152,79 @@ svg {
 body:has([data-theme="dark"]) {
   background: var(--color-black);
   color: var(--color-secondary);
+}
+
+/* ---------- Motion ---------- */
+
+/* Load-in: fader inn ved sidelast. Rekkefølge styres med --i (0, 1, 2 …) */
+@keyframes load-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--motion-distance);
+  }
+}
+
+.load-in {
+  animation: load-in var(--motion-duration) var(--ease-out-soft)
+    calc(var(--i, 0) * var(--motion-stagger)) both;
+}
+
+/* Scroll-reveal: se ScrollReveal.tsx. Skjules kun når JS har satt data-motion */
+[data-motion] [data-reveal] {
+  transition:
+    opacity var(--motion-duration) var(--ease-out-soft),
+    translate var(--motion-duration) var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-motion] [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  translate: 0 var(--motion-distance);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .load-in {
+    animation: none;
+  }
+
+  [data-motion] [data-reveal] {
+    transition: none;
+  }
+}
+
+/* ---------- Sideoverganger ---------- */
+
+/* Kun sideinnholdet (PageTransition) animeres – resten av siden byttes uten animasjon */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* Gammel side fader raskt ut, ny side fader rolig inn når den gamle er borte */
+::view-transition-old(.page-fade) {
+  animation: page-fade var(--page-fade-out) ease-in both reverse;
+}
+
+::view-transition-new(.page-fade) {
+  animation: page-fade var(--page-fade-in) var(--ease-out-soft) var(--page-fade-out) both;
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Klikk under overgangen skal gå til den nye siden, ikke forsvinne */
+::view-transition {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }

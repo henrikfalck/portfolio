@@ -4,6 +4,7 @@ import path from "node:path";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
 import { getFrontmatter } from "next-mdx-remote-client/utils";
 import styles from "./page.module.css";
+import { PageTransition } from "@/components/PageTransition";
 
 export const metadata: Metadata = {
   title: "Om meg",
@@ -48,18 +49,20 @@ export default function AboutPage() {
   );
 
   return (
-    <main className={styles.main}>
-      <div className={styles.bio}>
-        <MDXRemote source={strippedSource} />
-      </div>
-      <div className={styles.tables}>
-        {/* <Table
-          title="Utmerkelser & nominasjoner"
-          rows={frontmatter.awards ?? []}
-          className={styles.awards}
-        /> */}
-        <Table title="CV" rows={frontmatter.cv ?? []} className={styles.cv} />
-      </div>
-    </main>
+    <PageTransition>
+      <main className={styles.main}>
+        <div className={styles.bio}>
+          <MDXRemote source={strippedSource} />
+        </div>
+        <div className={styles.tables}>
+          {/* <Table
+            title="Utmerkelser & nominasjoner"
+            rows={frontmatter.awards ?? []}
+            className={styles.awards}
+          /> */}
+          <Table title="CV" rows={frontmatter.cv ?? []} className={styles.cv} />
+        </div>
+      </main>
+    </PageTransition>
   );
 }

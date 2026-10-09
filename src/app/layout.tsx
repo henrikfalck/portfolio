@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CursorLabel } from "@/components/CursorLabel";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { areal } from "@/fonts";
 import "./globals.css";
 
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer />
         <CursorLabel />
+        <ScrollReveal />
       </body>
     </html>
   );
