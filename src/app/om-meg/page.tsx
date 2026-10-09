@@ -4,6 +4,7 @@ import path from "node:path";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
 import { getFrontmatter } from "next-mdx-remote-client/utils";
 import styles from "./page.module.css";
+import { LinkRow } from "@/components/ExternalLink";
 import { PageTransition } from "@/components/PageTransition";
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 type Row = [string, string, string];
 
 type AboutFrontmatter = {
+  links: [label: string, href: string][];
   awards: Row[];
   cv: Row[];
 };
@@ -54,6 +56,7 @@ export default function AboutPage() {
         <div className={styles.bio}>
           <MDXRemote source={strippedSource} />
         </div>
+        <LinkRow links={frontmatter.links ?? []} />
         <div className={styles.tables}>
           {/* <Table
             title="Utmerkelser & nominasjoner"

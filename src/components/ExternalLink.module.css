@@ -1,0 +1,40 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--unit-200);
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--unit-50);
+  min-height: 1.5rem;
+  border-bottom: 1px solid var(--color-navigation);
+  border-radius: var(--unit-25);
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.arrow {
+  color: var(--color-navigation);
+}
+
+.link:hover,
+.link:focus-visible {
+  border-color: var(--color-primary);
+}
+
+.link:hover .arrow,
+.link:focus-visible .arrow {
+  color: var(--color-primary);
+}
+
+.link:active {
+  border-color: var(--color-black);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.link:active .arrow {
+  color: var(--color-primary);
+}
