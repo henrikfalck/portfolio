@@ -8,7 +8,7 @@ export function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.identity}>
-        <Link href="/" className={styles.logo} aria-label="Til forsiden">
+        <Link href="/" className={styles.logo} aria-label="HFM, til forsiden">
           <Monogram className={styles.monogram} />
         </Link>
         <HeaderName />

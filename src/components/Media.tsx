@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { imageSize } from "image-size";
 import { mediaPath, mediaUrl } from "@/lib/projects";
+import { Video } from "./Video";
 import styles from "./Media.module.css";
 
 const VIDEO = /\.(mp4|webm|mov)$/i;
@@ -33,18 +34,8 @@ export function Media(props: MediaProps) {
   const classes = [fill ? styles.fill : styles.natural, className].filter(Boolean).join(" ");
 
   if (VIDEO.test(src)) {
-    return (
-      <video
-        className={classes}
-        src={url}
-        autoPlay
-        muted
-        loop
-        playsInline
-        poster={posterUrl(slug, url)}
-        aria-label={alt || undefined}
-      />
-    );
+    // Videoene er dekorative – overskriften ved siden av beskriver prosjektet
+    return <Video className={classes} src={url} poster={posterUrl(slug, url)} />;
   }
 
   const unoptimized = UNOPTIMIZED.test(src);

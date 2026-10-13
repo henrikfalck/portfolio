@@ -1,5 +1,6 @@
 import { ExternalLink } from "./ExternalLink";
 import { Monogram } from "./Monogram";
+import { MotionToggle } from "./MotionToggle";
 import styles from "./Footer.module.css";
 
 const buildTime = new Date(process.env.BUILD_TIME ?? Date.now());
@@ -30,11 +31,12 @@ export function Footer() {
           .
         </p>
         <div className={styles.group}>
-          <p className={styles.muted}>&uarr; Sist oppdatert</p>
+          <p className={styles.muted}><span aria-hidden="true">&uarr;</span> Sist oppdatert</p>
           <p className="mono">
             <time dateTime={buildTime.toISOString()}>{formatted}</time>
           </p>
         </div>
+        <MotionToggle className={styles.motionToggle} />
       </div>
       <Monogram className={styles.monogram} />
     </footer>

@@ -21,7 +21,7 @@ export function ProjectCard({ project, priority, isNew }: ProjectCardProps) {
         <Media
           slug={project.slug}
           src={project.cover}
-          alt=""
+          alt={project.alt ?? ""}
           fill
           sizes="(max-width: 1023px) 100vw, 60vw"
           priority={priority}
@@ -29,7 +29,13 @@ export function ProjectCard({ project, priority, isNew }: ProjectCardProps) {
       </div>
       <div className={styles.meta}>
         <h2 className={styles.title}>
-          {project.client} <span className={styles.separator}>→</span> {project.description}
+          {project.client}
+          {/* Skjermlesere leser «Berg B: Et kvalitetsstempel …» i stedet for pilen */}
+          <span className="visually-hidden">:</span>{" "}
+          <span className={styles.separator} aria-hidden="true">
+            →
+          </span>{" "}
+          {project.description}
         </h2>
         {project.deliverables.length > 0 && (
           <p className={`${styles.deliverables} semi-mono`}>

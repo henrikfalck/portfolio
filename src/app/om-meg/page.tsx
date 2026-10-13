@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
@@ -38,7 +39,7 @@ function Table({
             {row.map((cell, j) => (
               // Siste kolonne er årstall og settes i mono
               <span key={j} className={j === 2 ? "mono" : undefined}>
-                {cell}
+                {withArrows(cell)}
               </span>
             ))}
           </li>
@@ -46,6 +47,22 @@ function Table({
       </ul>
     </section>
   );
+}
+
+/** «UI Designer → Lead UI Designer»: pilen vises, skjermlesere hører «deretter» */
+function withArrows(text: string) {
+  return text.split(" → ").map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && (
+        <>
+          {" "}
+          <span aria-hidden="true">→</span>
+          <span className="visually-hidden">deretter</span>{" "}
+        </>
+      )}
+      {part}
+    </Fragment>
+  ));
 }
 
 export default function AboutPage() {
@@ -57,6 +74,7 @@ export default function AboutPage() {
   return (
     <PageTransition>
       <main className={styles.main}>
+        <h1 className="visually-hidden">Om meg</h1>
         <div className={styles.bio}>
           <MDXRemote source={strippedSource} />
         </div>

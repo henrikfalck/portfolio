@@ -27,12 +27,21 @@
   gap: var(--unit-100);
 }
 
+/* LG: bryteren står nederst, på linje med bunnen av monogrammet */
+@media (min-width: 1024px) {
+  .motionToggle {
+    margin-top: auto;
+  }
+}
+
 .muted {
   opacity: 0.7;
 }
 
 .monogram {
   grid-column: 3 / span 2;
+  /* MD: står nederst, på linje med bryteren */
+  align-self: end;
   width: 100%;
   height: auto;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useMotionPaused } from "./MotionProvider";
 import {
   type DitherAlgorithm,
   type DitherSettings,
@@ -41,7 +42,8 @@ export type RotatingMonogramProps = {
 /**
  * H-en fra HFM-monogrammet i 3D, roterende rundt Y-aksen.
  * three.js lastes først i nettleseren, og animasjonen pauses når
- * elementet er utenfor skjermen. Respekterer prefers-reduced-motion.
+ * elementet er utenfor skjermen. Står stille når animasjoner er skrudd av
+ * (prefers-reduced-motion eller «Stopp animasjoner», se MotionProvider).
  */
 export function RotatingMonogram({
   className,
@@ -58,7 +60,8 @@ export function RotatingMonogram({
   const containerRef = useRef<HTMLDivElement>(null);
   // Props leses via ref i animasjonsløkka, så scenen ikke bygges på nytt.
   const ditherSettings = dither === false ? null : { ...FIGMA_DITHER, ...dither };
-  const current = { secondsPerTurn, paused, angle, falloff, exposure, shadow, color, dither: ditherSettings, onAngleChange };
+  const motionPaused = useMotionPaused();
+  const current = { secondsPerTurn, paused: paused || motionPaused, angle, falloff, exposure, shadow, color, dither: ditherSettings, onAngleChange };
   const props = useRef(current);
   useEffect(() => {
     props.current = current;
@@ -236,7 +239,8 @@ export function RotatingMonogram({
 
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       // Start i vinkelen videoen åpner med (rett forfra ved t≈0,4 s).
-      pivot.rotation.y = START_ANGLE;
+      // Med redusert bevegelse står H-en stille i en vinkel som viser formen.
+      pivot.rotation.y = reducedMotion.matches ? 0.6 : START_ANGLE;
       let frame = 0;
       let last = performance.now();
 
@@ -248,8 +252,6 @@ export function RotatingMonogram({
         const p = props.current;
         if (p.angle !== undefined) {
           pivot.rotation.y = p.angle;
-        } else if (reducedMotion.matches) {
-          pivot.rotation.y = 0.6;
         } else if (!p.paused) {
           pivot.rotation.y += ((Math.PI * 2) / p.secondsPerTurn) * dt;
         }

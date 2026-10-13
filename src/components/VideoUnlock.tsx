@@ -6,14 +6,15 @@ import { useEffect } from "react";
 const GESTURES = ["pointerdown", "pointerup", "touchend", "click", "keydown"] as const;
 
 /**
- * Starter videoer som ikke fikk spille av seg selv, f.eks. når telefonen
- * har strømsparing på. Første trykk eller sveip på siden starter dem.
+ * Starter videoer som skulle spilt (data-autoplay, se Video), men ble stoppet
+ * av nettleseren, f.eks. når telefonen har strømsparing på. Første trykk
+ * eller sveip på siden starter dem.
  * Rendrer ingenting.
  */
 export function VideoUnlock() {
   useEffect(() => {
     const play = () => {
-      for (const video of document.querySelectorAll<HTMLVideoElement>("video[autoplay]")) {
+      for (const video of document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]")) {
         if (video.paused) video.play().catch(() => {});
       }
     };
