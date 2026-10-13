@@ -55,7 +55,7 @@ export default async function CasePage(props: PageProps<"/prosjekter/[slug]">) {
 
           {project.awards && project.awards.length > 0 && (
             <section className={styles.awards}>
-              <h2 className={`${styles.label} tabular`}>Nominasjoner og priser</h2>
+              <h2 className={`${styles.label} mono tabular`}>Nominasjoner og priser</h2>
               <ul className={styles.logos}>
                 {project.awards.map((award) => (
                   <li key={award.name}>
