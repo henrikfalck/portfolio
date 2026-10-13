@@ -5,7 +5,7 @@ import rehypeUnwrapImages from "rehype-unwrap-images";
 import { Media } from "@/components/Media";
 import { getMdxComponents } from "@/components/MdxComponents";
 import { ProjectGrid } from "@/components/ProjectGrid";
-import { getProject, getProjects, getRelatedProjects } from "@/lib/projects";
+import { CASES_PUBLISHED, getProject, getProjects, getRelatedProjects } from "@/lib/projects";
 import styles from "./page.module.css";
 import { PageTransition } from "@/components/PageTransition";
 
@@ -20,7 +20,13 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/prosjekter/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const project = getProject(slug);
-  return project ? { title: project.client, description: project.intro } : {};
+  if (!project) return {};
+  return {
+    title: project.client,
+    description: project.intro,
+    // Uferdige case-sider skal ikke dukke opp i søk
+    ...(!CASES_PUBLISHED && { robots: { index: false, follow: false } }),
+  };
 }
 
 export default async function CasePage(props: PageProps<"/prosjekter/[slug]">) {
