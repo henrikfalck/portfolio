@@ -4,8 +4,8 @@
   justify-content: center;
   padding: var(--unit-50);
   border-radius: var(--radius-tag);
-  background: var(--color-background);
-  color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-secondary);
   line-height: 1;
   white-space: nowrap;
 }

@@ -16,7 +16,8 @@
 .intro {
   display: grid;
   grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-  gap: var(--grid-gutter);
+  column-gap: var(--grid-gutter);
+  row-gap: var(--gutter);
   align-items: end;
 }
 
@@ -29,6 +30,7 @@
 }
 
 .tag {
+  font-size: var(--text-base);
   padding: var(--unit-50) var(--unit-100);
   border: 1px solid var(--color-tertiary);
   border-radius: var(--radius-tag);
@@ -36,7 +38,7 @@
 }
 
 .title {
-  margin-top: var(--unit-250);
+  margin-top: var(--unit-200);
   font-size: var(--text-5xl);
   line-height: 1.1;
   color: var(--color-black);
@@ -59,11 +61,12 @@
 .label {
   line-height: normal;
   text-transform: uppercase;
+  color: var(--color-navigation);
 }
 
 .logos {
   display: flex;
-  gap: var(--space-12);
+  gap: var(--unit-150);
   list-style: none;
 }
 
@@ -78,12 +81,38 @@
 .gallery {
   display: flex;
   flex-direction: column;
-  gap: var(--gutter);
+  gap: var(--grid-gutter);
 }
 
+/* MD: priser under teksten */
 @media (max-width: 1023px) {
   .text,
   .awards {
     grid-column: 1 / -1;
+  }
+}
+
+/* SM: lavere hero, mindre tittel og ingress, egen toppmarg under den flytende headeren */
+@media (max-width: 599px) {
+  .main {
+    padding-top: var(--unit-800);
+  }
+
+  .hero {
+    height: 310px;
+  }
+
+  .title {
+    font-size: var(--unit-500);
+  }
+
+  .lead {
+    margin-top: var(--unit-200);
+    font-size: var(--unit-200);
+  }
+
+  .logos img {
+    height: 40px;
+    max-width: 40px;
   }
 }

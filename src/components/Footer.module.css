@@ -7,6 +7,11 @@
   background: var(--color-black);
   color: var(--color-secondary);
   line-height: normal;
+  /* ExternalLink på mørk bakgrunn: Secondary i stedet for Primary */
+  --link-text: var(--color-secondary);
+  --link-line: rgba(242, 242, 239, 0.7);
+  --link-line-pressed: #fff;
+  --link-pressed: rgba(255, 255, 255, 0.1);
 }
 
 .text {
@@ -26,11 +31,6 @@
   opacity: 0.7;
 }
 
-.underline {
-  text-decoration: underline;
-  text-decoration-skip-ink: none;
-}
-
 .monogram {
   grid-column: 3 / span 2;
   width: 100%;
@@ -43,6 +43,8 @@
 @media (max-width: 599px) {
   .footer {
     row-gap: var(--gutter);
+    /* Plass til den faste navigasjonen nederst på skjermen */
+    padding-bottom: calc(var(--page-padding) + var(--unit-200) * 1.45 + var(--unit-25) + var(--unit-50) * 2 + var(--unit-100));
   }
 
   .text,
