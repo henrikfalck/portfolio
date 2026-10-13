@@ -26,9 +26,15 @@ a.card:focus-visible .title {
   grid-column: span 3;
 }
 
+/* LG: kortet er 617px høyt (Figma), bildet tar det som er igjen etter teksten */
+.card {
+  height: 617px;
+}
+
 .media {
   position: relative;
-  height: 554px;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
   border-radius: var(--radius-media);
   background: var(--color-secondary);
@@ -41,7 +47,7 @@ a.card:focus-visible .title {
 }
 
 .title {
-  line-height: 1;
+  line-height: 1.45;
 }
 
 .separator {
@@ -52,13 +58,15 @@ a.card:focus-visible .title {
   opacity: 0.7;
 }
 
+/* Tag/WIP i Figma */
 .badge {
   position: absolute;
   top: var(--unit-100);
   left: var(--unit-100);
   padding: var(--unit-50);
   border-radius: var(--radius-tag);
-  background: var(--color-surface);
+  background: var(--color-tertiary-semi);
+  backdrop-filter: blur(2px);
   line-height: 1;
 }
 
@@ -69,17 +77,41 @@ a.card:focus-visible .title {
   left: var(--unit-100);
 }
 
-/* Midlertidig: nettbrett og mobil justeres når Figma-rammene er oppdatert */
+/* MD: store kort over hele bredden, resten i to kolonner. Høyden følger bildet */
 @media (max-width: 1023px) {
+  .card {
+    height: auto;
+  }
 
+  .large {
+    grid-column: 1 / -1;
+  }
+
+  .medium,
+  .small {
+    grid-column: span 1;
+  }
+
+  .media {
+    flex: none;
+    aspect-ratio: 352 / 390;
+  }
+
+  .large .media {
+    aspect-ratio: 720 / 380;
+  }
+}
+
+/* SM: én kolonne */
+@media (max-width: 599px) {
   .large,
   .medium,
   .small {
     grid-column: 1 / -1;
   }
 
-  .media {
-    height: auto;
-    aspect-ratio: 1;
+  .media,
+  .large .media {
+    aspect-ratio: 396 / 320;
   }
 }

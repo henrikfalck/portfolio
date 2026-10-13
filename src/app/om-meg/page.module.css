@@ -11,7 +11,7 @@
   text-wrap: balance;
 }
 
-/* Skills tar halve bredden på LG og MD */
+/* Fagområder tar halve bredden på LG og MD */
 .skills,
 .tables {
   display: grid;

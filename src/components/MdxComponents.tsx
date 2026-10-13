@@ -17,7 +17,7 @@ export function Row({ children }: { children: ReactNode }) {
   );
 }
 
-const HALF_WIDTH = "(max-width: 1023px) 100vw, 50vw";
+const HALF_WIDTH = "(max-width: 599px) 100vw, 50vw";
 
 type FigureProps = {
   slug: string;
