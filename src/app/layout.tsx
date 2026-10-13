@@ -3,6 +3,7 @@ import { CursorLabel } from "@/components/CursorLabel";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { VideoUnlock } from "@/components/VideoUnlock";
 import { areal } from "@/fonts";
 import "./globals.css";
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <CursorLabel />
         <ScrollReveal />
+        <VideoUnlock />
       </body>
     </html>
   );
