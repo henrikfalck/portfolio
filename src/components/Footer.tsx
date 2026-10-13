@@ -1,3 +1,4 @@
+import { ExternalLink } from "./ExternalLink";
 import { Monogram } from "./Monogram";
 import styles from "./Footer.module.css";
 
@@ -25,9 +26,7 @@ export function Footer() {
         </div>
         <p>
           Satt i{" "}
-          <a href="https://abcdinamo.com/typefaces/areal" className={styles.underline}>
-            ABC Areal
-          </a>
+          <ExternalLink href="https://abcdinamo.com/typefaces/areal">ABC Areal</ExternalLink>
           .
         </p>
         <div className={styles.group}>

@@ -5,36 +5,41 @@
   list-style: none;
 }
 
-.link {
+.row li {
   display: flex;
+}
+
+/* Fargene kan overstyres av forelderen, f.eks. i footeren på mørk bakgrunn */
+.link {
+  display: inline-flex;
   align-items: center;
   gap: var(--unit-50);
   min-height: 1.5rem;
-  border-bottom: 1px solid var(--color-navigation);
-  border-radius: var(--unit-25);
-  color: var(--color-primary);
+  line-height: 1.45;
+  border-bottom: 1px solid var(--link-line, var(--color-navigation));
+  color: var(--link-text, var(--color-primary));
   white-space: nowrap;
 }
 
 .arrow {
-  color: var(--color-navigation);
+  color: var(--link-line, var(--color-navigation));
 }
 
 .link:hover,
 .link:focus-visible {
-  border-color: var(--color-primary);
+  border-color: var(--link-text, var(--color-primary));
 }
 
 .link:hover .arrow,
 .link:focus-visible .arrow {
-  color: var(--color-primary);
+  color: var(--link-text, var(--color-primary));
 }
 
 .link:active {
-  border-color: var(--color-black);
-  background: rgba(0, 0, 0, 0.05);
+  border-color: var(--link-line-pressed, var(--color-black));
+  background: var(--link-pressed, rgba(0, 0, 0, 0.05));
 }
 
 .link:active .arrow {
-  color: var(--color-primary);
+  color: var(--link-text, var(--color-primary));
 }
