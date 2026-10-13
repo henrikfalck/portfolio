@@ -1,27 +1,29 @@
 .main {
   display: flex;
   flex-direction: column;
-  gap: var(--section-gap);
-  padding: 0 var(--page-padding) var(--page-padding);
+  gap: var(--unit-500);
+  padding: var(--unit-500) var(--page-padding) var(--page-padding);
 }
 
 .bio {
   max-width: 640px;
   color: var(--color-black);
+  text-wrap: balance;
 }
 
+/* Skills tar halve bredden på LG og MD */
+.skills,
 .tables {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--gutter);
   row-gap: var(--section-gap);
-  line-height: normal;
 }
 
 .table {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--unit-100);
 }
 
 .table ul {
@@ -29,14 +31,31 @@
 }
 
 .heading {
+  line-height: normal;
   text-transform: uppercase;
+  color: var(--color-navigation);
+  font-variation-settings: "MONO" 100;
 }
 
 .row {
   display: grid;
   column-gap: var(--default-gutter);
-  padding: var(--unit-50) 0;
-  border-bottom: 1px solid var(--color-navigation);
+  padding: var(--unit-100) 0;
+  border-bottom: 1px solid var(--color-tertiary);
+  color: var(--color-black);
+}
+
+.row:first-child {
+  padding-top: 0;
+}
+
+.row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.single .row {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .awards .row {
@@ -47,8 +66,20 @@
   grid-template-columns: 1fr 2fr 1fr;
 }
 
+/* MD: utmerkelser og CV under hverandre */
 @media (max-width: 1023px) {
   .tables {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* SM: alt i én kolonne, egen toppmarg under den flytende headeren */
+@media (max-width: 599px) {
+  .main {
+    padding-top: var(--unit-800);
+  }
+
+  .skills {
     grid-template-columns: minmax(0, 1fr);
   }
 }

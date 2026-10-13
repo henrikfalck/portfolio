@@ -1,7 +1,7 @@
 .main {
   display: flex;
   flex-direction: column;
-  gap: var(--section-gap);
+  gap: var(--unit-500);
   padding: 0 var(--page-padding) var(--page-padding);
 }
 
@@ -21,11 +21,26 @@
   grid-column: 1 / span 9;
   font-size: var(--text-5xl);
   line-height: 1.15;
+  text-wrap: balance;
   color: var(--color-black);
 }
 
+/* MD */
 @media (max-width: 1023px) {
+  .main {
+    gap: var(--section-gap);
+    padding-bottom: var(--unit-500);
+  }
+
   .lead {
     grid-column: 1 / -1;
+    font-size: var(--unit-500);
+  }
+}
+
+/* SM: headeren ligger over innholdet, så siden får egen toppmarg */
+@media (max-width: 599px) {
+  .main {
+    padding: var(--page-padding);
   }
 }

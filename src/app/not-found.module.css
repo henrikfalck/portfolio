@@ -7,11 +7,18 @@
   color: #fff;
 }
 
+@media (max-width: 599px) {
+  .main {
+    padding-top: var(--unit-800);
+  }
+}
+
 .code {
   font-size: var(--text-6xl);
 }
 
 .body {
+  font-size: var(--text-base);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -19,7 +26,8 @@
 }
 
 .button {
-  padding: 0 var(--unit-100) var(--unit-25);
+  font-size: var(--unit-200);
+  padding: var(--unit-50) var(--unit-150);
   border-radius: var(--radius-full);
   background: var(--color-secondary);
   color: var(--color-black);

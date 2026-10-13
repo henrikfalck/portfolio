@@ -13,9 +13,12 @@
   --unit-25: 0.125rem;
   --unit-50: 0.25rem;
   --unit-100: 0.5rem;
+  --unit-150: 0.75rem;
   --unit-200: 1.125rem;
   --unit-250: 1.25rem;
   --unit-500: 3rem;
+  --unit-600: 4rem;
+  --unit-800: 5rem;
   --unit-full: 9999px;
 
   /* Typografi */
@@ -27,7 +30,7 @@
   --text-6xl: 3rem;
 
   /* Layout (Figma: Layout/*). Verdier som skifter per modus (LG/MD/SM) overstyres under. */
-  --page-padding: 3rem;
+  --page-padding: 2rem;
   --grid-columns: 12;
   --grid-gutter: 1rem;
   --gutter: 1rem;
@@ -41,7 +44,6 @@
 
   /* Avstander i designet som ikke er en Figma-unit */
   --space-3: 0.1875rem;
-  --space-12: 0.75rem;
   --space-24: 1.5rem;
   --space-30: 1.875rem;
 
@@ -58,6 +60,8 @@
 @media (max-width: 1023px) {
   :root {
     --unit-200: 1rem;
+    --unit-500: 2.5rem;
+    --unit-600: 3.25rem;
     --page-padding: 1.5rem;
     --grid-columns: 8;
   }
@@ -66,6 +70,9 @@
 /* Figma-modus SM */
 @media (max-width: 599px) {
   :root {
+    --unit-500: 2rem;
+    --unit-600: 2.5rem;
+    --unit-800: 3rem;
     --page-padding: 1rem;
     --grid-columns: 4;
     --grid-gutter: 0.5rem;
@@ -91,7 +98,7 @@ body {
   background: var(--color-background);
   color: var(--color-primary);
   font-family: var(--font-family);
-  font-size: var(--text-base);
+  font-size: var(--unit-200);
   line-height: 1.45;
   font-feature-settings: "ss04" 1, "ss05" 1;
   -webkit-font-smoothing: antialiased;
