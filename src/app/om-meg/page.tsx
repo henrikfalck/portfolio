@@ -11,10 +11,11 @@ export const metadata: Metadata = {
   title: "Om meg",
 };
 
-type Row = [string, string, string];
+type Row = string[];
 
 type AboutFrontmatter = {
   links: [label: string, href: string][];
+  skills: string[];
   awards: Row[];
   cv: Row[];
 };
@@ -35,7 +36,10 @@ function Table({
         {rows.map((row, i) => (
           <li key={i} className={styles.row}>
             {row.map((cell, j) => (
-              <span key={j}>{cell}</span>
+              // Siste kolonne er årstall og settes i mono
+              <span key={j} className={j === 2 ? "mono" : undefined}>
+                {cell}
+              </span>
             ))}
           </li>
         ))}
@@ -57,6 +61,13 @@ export default function AboutPage() {
           <MDXRemote source={strippedSource} />
         </div>
         <LinkRow links={frontmatter.links ?? []} />
+        <div className={styles.skills}>
+          <Table
+            title="Fagområder"
+            rows={(frontmatter.skills ?? []).map((skill) => [skill])}
+            className={styles.single}
+          />
+        </div>
         <div className={styles.tables}>
           {/* <Table
             title="Utmerkelser & nominasjoner"
