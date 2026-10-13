@@ -5,6 +5,12 @@ import { getFrontmatter } from "next-mdx-remote-client/utils";
 
 export const PROJECTS_DIR = path.join(process.cwd(), "content/projects");
 
+/**
+ * Sett til true når case-sidene er ferdige. Da lenker kortene til dem,
+ * og søkemotorer får indeksere dem.
+ */
+export const CASES_PUBLISHED: boolean = false;
+
 export type ProjectSize = "large" | "medium" | "small";
 
 export type Award = {
