@@ -16,6 +16,7 @@ export function ExternalLink({ href, children }: { href: string; children: React
       <span className={styles.arrow} aria-hidden>
         ↗
       </span>
+      {external && <span className="visually-hidden"> (åpnes i ny fane)</span>}
     </a>
   );
 }

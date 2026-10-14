@@ -1,0 +1,77 @@
+/* Figma: Motion Toggle + Toggle (State × Value) */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-9);
+  min-height: var(--space-24);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--unit-200);
+  line-height: normal;
+  text-align: left;
+  cursor: pointer;
+}
+
+.track {
+  display: flex;
+  flex-shrink: 0;
+  width: var(--space-24);
+  padding: var(--unit-25);
+  border-radius: var(--radius-full);
+  background: var(--color-tertiary-semi);
+  transition: background-color 150ms ease;
+}
+
+.knob {
+  width: var(--unit-150);
+  height: var(--unit-150);
+  border-radius: var(--radius-full);
+  background: var(--color-background);
+  transition:
+    translate 150ms ease,
+    background-color 150ms ease;
+}
+
+/* Av: hover og trykk flytter knotten litt inn og demper den */
+.toggle:hover .knob,
+.toggle:active .knob {
+  translate: var(--unit-25) 0;
+  background: var(--color-tertiary);
+}
+
+.toggle:active .track {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    var(--color-tertiary-semi);
+}
+
+/* På: knotten til høyre (24 − 2 × 2 − 12 = 8 px) */
+.toggle[aria-checked="true"] .track {
+  background: var(--color-secondary);
+}
+
+.toggle[aria-checked="true"] .knob {
+  translate: var(--unit-100) 0;
+  background: var(--color-primary);
+}
+
+.toggle[aria-checked="true"]:hover .knob,
+.toggle[aria-checked="true"]:active .knob {
+  translate: calc(var(--unit-100) - var(--unit-25)) 0;
+  background: var(--color-navigation);
+}
+
+.toggle[aria-checked="true"]:active .track {
+  background: var(--color-tertiary-semi);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .knob {
+    transition: none;
+  }
+}

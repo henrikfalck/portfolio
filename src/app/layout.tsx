@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CursorLabel } from "@/components/CursorLabel";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { MotionProvider } from "@/components/MotionProvider";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { VideoUnlock } from "@/components/VideoUnlock";
 import { areal } from "@/fonts";
@@ -28,12 +29,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="nb" className={areal.variable}>
       <body>
-        <Header />
-        {children}
-        <Footer />
-        <CursorLabel />
-        <ScrollReveal />
-        <VideoUnlock />
+        <MotionProvider>
+          <Header />
+          {children}
+          <Footer />
+          <CursorLabel />
+          <ScrollReveal />
+          <VideoUnlock />
+        </MotionProvider>
       </body>
     </html>
   );

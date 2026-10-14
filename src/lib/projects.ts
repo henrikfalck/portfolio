@@ -26,6 +26,8 @@ export type ProjectFrontmatter = {
   size: ProjectSize;
   deliverables: string[];
   cover: string;
+  /** Alt-tekst for cover-bildet på forsiden. Videoer er dekorative og trenger ikke */
+  alt?: string;
   wip?: boolean;
   /** Stort bilde øverst på case-siden. Faller tilbake på cover. */
   hero?: string;

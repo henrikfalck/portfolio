@@ -65,7 +65,9 @@ a.card:focus-visible .title {
   left: var(--unit-100);
   padding: var(--unit-50);
   border-radius: var(--radius-tag);
-  background: var(--color-tertiary-semi);
+  /* Tertiary med 0,7 i stedet for 0,4 (--color-tertiary-semi), så teksten har
+     kontrast 4,5:1 også over svarte bilder (WCAG 1.4.3) */
+  background: rgba(230, 230, 226, 0.7);
   backdrop-filter: blur(2px);
   line-height: 1;
 }
