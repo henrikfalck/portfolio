@@ -7,7 +7,7 @@ import { getMdxComponents } from "@/components/MdxComponents";
 import { PageTransition } from "@/components/PageTransition";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { Categories } from "@/components/Tag";
-import { META_KEYS, getProject, getProjects, getRelatedProjects } from "@/lib/projects";
+import { CASES_PUBLISHED, META_KEYS, getProject, getProjects, getRelatedProjects } from "@/lib/projects";
 import styles from "./page.module.css";
 
 export const dynamicParams = false;
@@ -21,7 +21,13 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/prosjekter/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const project = getProject(slug);
-  return project ? { title: project.client, description: project.intro } : {};
+  if (!project) return {};
+  return {
+    title: project.client,
+    description: project.intro,
+    // Uferdige case-sider skal ikke dukke opp i søk
+    ...(!CASES_PUBLISHED && { robots: { index: false, follow: false } }),
+  };
 }
 
 export default async function CasePage(props: PageProps<"/prosjekter/[slug]">) {
