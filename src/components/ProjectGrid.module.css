@@ -5,6 +5,14 @@
   row-gap: var(--margin);
 }
 
+.title {
+  grid-column: 1 / -1;
+  font-size: var(--text-4xl);
+  line-height: 1.15;
+  text-wrap: balance;
+  color: var(--color-black);
+}
+
 /* MD: to kolonner, SM: én kolonne */
 @media (max-width: 1023px) {
   .grid {
@@ -26,11 +34,4 @@
   .title {
     margin-bottom: 0;
   }
-}
-
-.title {
-  grid-column: 1 / -1;
-  font-size: var(--text-4xl);
-  line-height: 1.15;
-  color: var(--color-black);
 }

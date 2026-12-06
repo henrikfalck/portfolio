@@ -24,31 +24,33 @@ client: Berg B                      # tittel på case-siden
 description: Ny identitet for …     # vises etter pila på prosjektkortet
 order: 50                           # høyest vises først
 size: large                         # large (5/8) | medium (4/8) | small (3/8)
-deliverables: [Logo, Typografi]
+categories: [Identitet, Logo]       # på prosjektkortet og case-siden, se under
 cover: cover.jpg                    # bilde eller video på prosjektkortet
 hero: hero.jpg                      # valgfri, stort bilde på case-siden (standard: cover)
 wip: false                          # true = ikke klikkbar, «Kommer snart!»
-tags: [UI, identitet]               # valgfri merkelapp på case-siden
 intro: Et digitalbyrå skulle …      # ingress på case-siden
-awards:                             # valgfri, logoer under «Nominasjoner og priser»
-  - name: Visuelt
-    logo: visuelt.png
-related: [fm-grotesk, nsi]          # slugs til lignende prosjekter
+meta:                               # faktaboks på case-siden, – = vises ikke
+  Kunde: Selvinitiert
+  Byrå: –
+  Rolle: Konsept, tegning og produksjon
+  År: 2025–2026
+related: [fm-tekst, nsi]          # slugs til lignende prosjekter
 ---
 
-<Row>
-  ![Alt-tekst](bilde-1.jpg)
-  ![Alt-tekst](film.mp4)
-</Row>
+![Alt-tekst](liggende.jpg)
+![Alt-tekst](staende-1.jpg)
+![Alt-tekst](staende-2.jpg)
 
 ![Alt-tekst](plakat.gif "Bildetekst")
 
-<Row>
-  ![Ett bilde i halv bredde](visittkort.jpg)
-</Row>
+<Media src="film.mp4" width={1080} height={1350} />
 ```
 
-- Alt utenfor `<Row>` går i full bredde. `<Row>` gir to kolonner.
+- Kategorier: Identitet, Logo, Digital design, Navn, Motion, Skriftdesign,
+  Redaksjonelt design, Ikonografi. Andre verdier stopper bygget.
+- Liggende bilder går i full bredde, stående og kvadratiske i halv bredde, så to
+  stående bilder etter hverandre havner side om side.
+- Videoer kan ikke måles. Uten `width`/`height` går de i full bredde.
 - Bilder, GIF-er og video (`.mp4`, `.webm`, `.mov`) bruker samme `![]()`-syntaks.
   Video spilles av automatisk, uten lyd og i loop.
 - Teksten i anførselstegn etter filnavnet blir bildetekst (↳).

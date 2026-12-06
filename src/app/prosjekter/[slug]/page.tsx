@@ -4,10 +4,11 @@ import { MDXRemote } from "next-mdx-remote-client/rsc";
 import rehypeUnwrapImages from "rehype-unwrap-images";
 import { Media } from "@/components/Media";
 import { getMdxComponents } from "@/components/MdxComponents";
-import { ProjectGrid } from "@/components/ProjectGrid";
-import { getProject, getProjects, getRelatedProjects } from "@/lib/projects";
-import styles from "./page.module.css";
 import { PageTransition } from "@/components/PageTransition";
+import { ProjectGrid } from "@/components/ProjectGrid";
+import { Categories } from "@/components/Tag";
+import { META_KEYS, getProject, getProjects, getRelatedProjects } from "@/lib/projects";
+import styles from "./page.module.css";
 
 export const dynamicParams = false;
 
@@ -29,42 +30,43 @@ export default async function CasePage(props: PageProps<"/prosjekter/[slug]">) {
   if (!project || project.wip) notFound();
 
   const related = getRelatedProjects(project);
+  const meta = META_KEYS.flatMap((key) => {
+    // String(): YAML leser «År: 2024» som tall
+    const value = String(project.meta?.[key] ?? "").trim();
+    return value && value !== "–" ? [[key, value] as const] : [];
+  });
 
   return (
     <PageTransition>
       <main className={styles.main}>
-        <div className={styles.hero}>
-          <Media
-            slug={slug}
-            src={project.hero ?? project.cover}
-            alt=""
-            fill
-            sizes="100vw"
-            priority
-          />
-        </div>
-
-        <header className={styles.intro}>
+        <header className={styles.header}>
           <div className={styles.text}>
-            {project.tags && project.tags.length > 0 && (
-              <p className={styles.tag}>{project.tags.join(", ")}</p>
-            )}
             <h1 className={styles.title}>{project.client}</h1>
+            <Categories items={project.categories} className={styles.categories} />
             {project.intro && <p className={styles.lead}>{project.intro}</p>}
           </div>
 
-          {project.awards && project.awards.length > 0 && (
-            <section className={styles.awards}>
-              <h2 className={`${styles.label} mono tabular`}>Nominasjoner og priser</h2>
-              <ul className={styles.logos}>
-                {project.awards.map((award) => (
-                  <li key={award.name}>
-                    <Media slug={slug} src={award.logo} alt={award.name} sizes="48px" />
-                  </li>
-                ))}
-              </ul>
-            </section>
+          {meta.length > 0 && (
+            <dl className={styles.meta}>
+              {meta.map(([key, value]) => (
+                <div key={key}>
+                  <dt className="mono">{key}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           )}
+
+          <div className={styles.featured}>
+            <Media
+              slug={slug}
+              src={project.hero ?? project.cover}
+              alt=""
+              fill
+              sizes="100vw"
+              priority
+            />
+          </div>
         </header>
 
         <div className={styles.gallery}>

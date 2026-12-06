@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContactLink } from "./ContactLink";
 import { HeaderName } from "./HeaderName";
 import { Monogram } from "./Monogram";
 import { NavLink } from "./NavLink";
@@ -16,6 +17,7 @@ export function Header() {
       <nav className={styles.nav} aria-label="Hovedmeny">
         <NavLink href="/">Prosjekter</NavLink>
         <NavLink href="/om-meg">Om meg</NavLink>
+        <ContactLink />
       </nav>
     </header>
   );

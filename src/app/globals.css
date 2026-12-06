@@ -12,10 +12,13 @@
   /* Units (Figma: Unit/*) – rem, 1rem = 16px */
   --unit-25: 0.125rem;
   --unit-50: 0.25rem;
+  --unit-75: 0.375rem;
   --unit-100: 0.5rem;
   --unit-150: 0.75rem;
   --unit-200: 1.125rem;
   --unit-250: 1.25rem;
+  --unit-300: 1.5rem;
+  --unit-400: 2rem;
   --unit-500: 3rem;
   --unit-600: 4rem;
   --unit-800: 5rem;
@@ -24,15 +27,12 @@
   /* Typografi */
   --font-family: var(--font-areal), system-ui, sans-serif;
   --text-base: 1rem;
-  --text-xl: 1.25rem;
   --text-4xl: 2.25rem;
   --text-5xl: 2.75rem;
   --text-6xl: 3rem;
 
   /* Layout (Figma: Layout/*). Verdier som skifter per modus (LG/MD/SM) overstyres under. */
   --page-padding: 2rem;
-  --grid-columns: 12;
-  --grid-gutter: 1rem;
   --gutter: 1rem;
   --default-gutter: 0.5rem;
   --margin: 2rem;
@@ -41,12 +41,11 @@
   --radius-media: var(--unit-25);
   --radius-tag: var(--unit-50);
   --radius-full: var(--unit-full);
+  /* Høyden på menypillen: én tekstlinje + lenkens 2 px + 4 px padding over og under */
+  --nav-height: calc(var(--unit-200) * 1.45 + var(--unit-25) + var(--unit-50) * 2);
 
-  /* Avstander i designet som ikke er en Figma-unit */
-  --space-3: 0.1875rem;
+  /* Avstand i designet som ikke er en Figma-unit */
   --space-9: 0.5625rem;
-  --space-24: 1.5rem;
-  --space-30: 1.875rem;
 
   /* Motion – én easing og én varighet for hele siden */
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -64,7 +63,6 @@
     --unit-500: 2.5rem;
     --unit-600: 3.25rem;
     --page-padding: 1.5rem;
-    --grid-columns: 8;
   }
 }
 
@@ -75,8 +73,6 @@
     --unit-600: 2.5rem;
     --unit-800: 3rem;
     --page-padding: 1rem;
-    --grid-columns: 4;
-    --grid-gutter: 0.5rem;
   }
 }
 
@@ -127,16 +123,21 @@ svg {
   max-width: 100%;
 }
 
-/* ABC Areal har en MONO-akse: 0 = proporsjonal, 50 = semi mono, 100 = mono */
+/* ABC Areal har en MONO-akse: 0 = proporsjonal, 100 = mono */
 .mono {
   font-variation-settings: "MONO" 100;
 }
 
-.semi-mono {
-  font-variation-settings: "MONO" 50;
+.tabular {
+  font-feature-settings: "ss04" 1, "ss05" 1, "lnum" 1, "tnum" 1;
 }
 
-.tabular {
+/* Små overskrifter, f.eks. «TJENESTER» og «CV» */
+.label {
+  line-height: normal;
+  text-transform: uppercase;
+  color: var(--color-navigation);
+  font-variation-settings: "MONO" 100;
   font-feature-settings: "ss04" 1, "ss05" 1, "lnum" 1, "tnum" 1;
 }
 
@@ -177,17 +178,22 @@ body:has([data-theme="dark"]) {
     calc(var(--i, 0) * var(--motion-stagger)) both;
 }
 
-/* Scroll-reveal: se ScrollReveal.tsx. Skjules kun når JS har satt data-motion */
-[data-motion] [data-reveal] {
+/* Scroll-reveal: se ScrollReveal.tsx. Skjules kun når JS har satt data-motion,
+   og aldri når animasjoner er skrudd av (data-paused, se MotionProvider) */
+[data-motion]:not([data-paused]) [data-reveal] {
   transition:
     opacity var(--motion-duration) var(--ease-out-soft),
     translate var(--motion-duration) var(--ease-out-soft);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-[data-motion] [data-reveal]:not([data-revealed]) {
+[data-motion]:not([data-paused]) [data-reveal]:not([data-revealed]) {
   opacity: 0;
   translate: 0 var(--motion-distance);
+}
+
+[data-paused] .load-in {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -226,6 +232,13 @@ body:has([data-theme="dark"]) {
 /* Klikk under overgangen skal gå til den nye siden, ikke forsvinne */
 ::view-transition {
   pointer-events: none;
+}
+
+[data-paused]::view-transition-old(*),
+[data-paused]::view-transition-new(*),
+[data-paused]::view-transition-group(*) {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

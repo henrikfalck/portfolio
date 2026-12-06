@@ -1,40 +1,34 @@
 .main {
-  display: flex;
-  flex-direction: column;
-  gap: var(--unit-500);
-  padding: var(--unit-500) var(--page-padding) var(--page-padding);
-}
-
-.bio {
-  max-width: 640px;
-  color: var(--color-black);
-  text-wrap: balance;
-}
-
-/* Fagområder tar halve bredden på LG og MD */
-.skills,
-.tables {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--gutter);
-  row-gap: var(--section-gap);
+  padding: var(--unit-500) var(--page-padding) var(--page-padding);
 }
 
-.table {
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--unit-500);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--unit-300);
+}
+
+.bio {
+  text-wrap: balance;
+}
+
+.section {
   display: flex;
   flex-direction: column;
   gap: var(--unit-100);
 }
 
-.table ul {
+.section ul {
   list-style: none;
-}
-
-.heading {
-  line-height: normal;
-  text-transform: uppercase;
-  color: var(--color-navigation);
-  font-variation-settings: "MONO" 100;
 }
 
 .row {
@@ -42,7 +36,6 @@
   column-gap: var(--default-gutter);
   padding: var(--unit-100) 0;
   border-bottom: 1px solid var(--color-tertiary);
-  color: var(--color-black);
 }
 
 .row:first-child {
@@ -54,32 +47,23 @@
   border-bottom: none;
 }
 
-.single .row {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 .awards .row {
-  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
 }
 
 .cv .row {
-  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr;
 }
 
-/* MD: utmerkelser og CV under hverandre */
 @media (max-width: 1023px) {
-  .tables {
+  .main {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* SM: alt i én kolonne, egen toppmarg under den flytende headeren */
+/* SM: egen toppmarg under den flytende headeren */
 @media (max-width: 599px) {
   .main {
     padding-top: var(--unit-800);
-  }
-
-  .skills {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

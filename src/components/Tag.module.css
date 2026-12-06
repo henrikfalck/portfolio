@@ -1,11 +1,26 @@
-.tag {
+.tag,
+.category {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   padding: var(--unit-50);
   border-radius: var(--radius-tag);
-  background: var(--color-primary);
-  color: var(--color-secondary);
   line-height: 1;
   white-space: nowrap;
+}
+
+.tag {
+  background: var(--color-primary);
+  color: var(--color-secondary);
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--unit-75);
+  list-style: none;
+}
+
+.category {
+  background: var(--color-secondary);
+  backdrop-filter: blur(2px);
 }

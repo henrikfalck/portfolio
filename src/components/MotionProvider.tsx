@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 
 const QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -15,9 +15,10 @@ function subscribe(onChange: () => void) {
 }
 
 /**
- * Felles av/på for animasjoner (videoer og H-en på forsiden), WCAG 2.2.2.
- * Følger prefers-reduced-motion til besøkende trykker på «Stopp animasjoner».
+ * Felles av/på for videoer og animasjoner, WCAG 2.2.2.
+ * Følger prefers-reduced-motion til besøkende bruker bryteren i footeren.
  * Valget lagres bare i minnet – siden bruker ikke cookies eller localStorage.
+ * Setter data-paused på <html>, så CSS-animasjonene også stopper (globals.css).
  */
 export function MotionProvider({ children }: { children: ReactNode }) {
   const prefersReduced = useSyncExternalStore(
@@ -28,6 +29,10 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   const [userOverride, setUserOverride] = useState<boolean | null>(null);
   const paused = userOverride ?? prefersReduced;
 
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-paused", paused);
+  }, [paused]);
+
   return (
     <MotionContext.Provider value={{ paused, toggle: () => setUserOverride(!paused) }}>
       {children}
@@ -37,8 +42,4 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
 export function useMotion() {
   return useContext(MotionContext);
-}
-
-export function useMotionPaused() {
-  return useContext(MotionContext).paused;
 }

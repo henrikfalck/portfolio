@@ -1,38 +1,34 @@
 import type { MDXComponents } from "next-mdx-remote-client/rsc";
-import { Children, cloneElement, isValidElement, type ReactNode } from "react";
-import { Media } from "./Media";
+import { Media, VIDEO, mediaSize } from "./Media";
 import styles from "./MdxComponents.module.css";
-
-/**
- * Case-galleriet. Alt utenfor <Row> går i full bredde.
- * <Row> legger innholdet i to kolonner (ett element = halv bredde).
- */
-export function Row({ children }: { children: ReactNode }) {
-  return (
-    <div className={styles.row}>
-      {Children.map(children, (child) =>
-        isValidElement<{ sizes?: string }>(child) ? cloneElement(child, { sizes: HALF_WIDTH }) : child,
-      )}
-    </div>
-  );
-}
-
-const HALF_WIDTH = "(max-width: 599px) 100vw, 50vw";
 
 type FigureProps = {
   slug: string;
   src: string;
   alt?: string;
   caption?: string;
-  sizes?: string;
   width?: number;
   height?: number;
 };
 
+/** Liggende formater får hele bredden, stående og kvadratiske halv bredde */
+function isLandscape(props: FigureProps) {
+  // Videoer kan ikke måles – uten width/height går de i full bredde
+  if (VIDEO.test(props.src) && !(props.width && props.height)) return true;
+  const { width, height } = mediaSize(props);
+  return width > height;
+}
+
 function Figure({ slug, caption, ...media }: FigureProps) {
+  const landscape = isLandscape({ slug, ...media });
+
   return (
-    <figure className={styles.figure}>
-      <Media slug={slug} {...media} />
+    <figure className={landscape ? styles.wide : styles.figure}>
+      <Media
+        slug={slug}
+        {...media}
+        sizes={landscape ? "(max-width: 1023px) 100vw, 1344px" : "(max-width: 599px) 100vw, 50vw"}
+      />
       {caption && (
         <figcaption className={styles.caption}>
           <span aria-hidden>↳</span>
@@ -45,13 +41,12 @@ function Figure({ slug, caption, ...media }: FigureProps) {
 
 export function getMdxComponents(slug: string): MDXComponents {
   return {
-    Row,
     // ![alt-tekst](fil.jpg "Bildetekst")
-    img: ({ src, alt, title, sizes }) =>
+    img: ({ src, alt, title }) =>
       typeof src === "string" ? (
-        <Figure slug={slug} src={src} alt={alt} caption={title ?? undefined} sizes={sizes} />
+        <Figure slug={slug} src={src} alt={alt} caption={title ?? undefined} />
       ) : null,
-    // <Media src="film.mp4" caption="…" /> for mer kontroll
+    // <Media src="film.mp4" width={1080} height={1350} caption="…" /> for mer kontroll
     Media: (props: Omit<FigureProps, "slug">) => <Figure slug={slug} {...props} />,
   };
 }

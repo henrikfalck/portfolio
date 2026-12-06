@@ -7,10 +7,24 @@ export const PROJECTS_DIR = path.join(process.cwd(), "content/projects");
 
 export type ProjectSize = "large" | "medium" | "small";
 
-export type Award = {
-  name: string;
-  logo: string;
-};
+/** Faste kategorier, så samme kategori alltid skrives likt */
+export const CATEGORIES = [
+  "Identitet",
+  "Logo",
+  "Digital design",
+  "Navn",
+  "Motion",
+  "Skriftdesign",
+  "Redaksjonelt design",
+  "Ikonografi",
+] as const;
+
+export type Category = (typeof CATEGORIES)[number];
+
+/** Faktaboksen på case-siden, i denne rekkefølgen. Tomme felt (–) vises ikke */
+export const META_KEYS = ["Kunde", "Byrå", "Rolle", "År"] as const;
+
+export type MetaKey = (typeof META_KEYS)[number];
 
 export type ProjectFrontmatter = {
   client: string;
@@ -18,17 +32,16 @@ export type ProjectFrontmatter = {
   /** Høyest vises først */
   order: number;
   size: ProjectSize;
-  deliverables: string[];
+  /** Vises på prosjektkortet og case-siden */
+  categories: Category[];
   cover: string;
   /** Alt-tekst for cover-bildet på forsiden. Videoer er dekorative og trenger ikke */
   alt?: string;
   wip?: boolean;
-  /** Stort bilde øverst på case-siden. Faller tilbake på cover. */
+  /** Stort bilde på case-siden. Faller tilbake på cover. */
   hero?: string;
-  /** Merkelapp over tittelen på case-siden, f.eks. «UI, identitet» */
-  tags?: string[];
   intro?: string;
-  awards?: Award[];
+  meta?: Partial<Record<MetaKey, string>>;
   /** Slugs til lignende prosjekter */
   related?: string[];
 };
@@ -54,10 +67,24 @@ function readProject(slug: string): Project {
   if (!SIZES.includes(frontmatter.size)) {
     throw new Error(`${slug}/index.mdx: size må være ${SIZES.join(" | ")}`);
   }
+  const categories = frontmatter.categories ?? [];
+  if (!Array.isArray(categories)) {
+    throw new Error(`${slug}/index.mdx: categories må være en liste, f.eks. [Identitet, Logo]`);
+  }
+  for (const category of categories) {
+    if (!CATEGORIES.includes(category)) {
+      throw new Error(`${slug}/index.mdx: ukjent kategori «${category}». Bruk ${CATEGORIES.join(", ")}`);
+    }
+  }
+  for (const key of Object.keys(frontmatter.meta ?? {})) {
+    if (!META_KEYS.includes(key as MetaKey)) {
+      throw new Error(`${slug}/index.mdx: ukjent felt «${key}» i meta. Bruk ${META_KEYS.join(", ")}`);
+    }
+  }
 
   return {
     ...frontmatter,
-    deliverables: frontmatter.deliverables ?? [],
+    categories,
     slug,
     source: strippedSource,
   };
@@ -77,9 +104,11 @@ export function getProject(slug: string): Project | undefined {
 
 export function getRelatedProjects(project: Project): Project[] {
   const all = getProjects();
-  return (project.related ?? [])
-    .map((slug) => all.find((p) => p.slug === slug))
-    .filter((p): p is Project => p !== undefined);
+  return (project.related ?? []).map((slug) => {
+    const related = all.find((p) => p.slug === slug);
+    if (!related) throw new Error(`${project.slug}/index.mdx: ukjent prosjekt «${slug}» i related`);
+    return related;
+  });
 }
 
 /** Offentlig URL til en mediefil som ligger i prosjektmappen */

@@ -6,7 +6,7 @@ import { mediaPath, mediaUrl } from "@/lib/projects";
 import { Video } from "./Video";
 import styles from "./Media.module.css";
 
-const VIDEO = /\.(mp4|webm|mov)$/i;
+export const VIDEO = /\.(mp4|webm|mov)$/i;
 const UNOPTIMIZED = /\.(gif|svg)$/i;
 const REMOTE = /^https?:\/\//i;
 
@@ -55,7 +55,7 @@ export function Media(props: MediaProps) {
     );
   }
 
-  const { width, height } = remote ? remoteSize(props) : imageSize(readFileSync(mediaPath(slug, src)));
+  const { width, height } = mediaSize(props);
 
   return (
     <Image
@@ -80,9 +80,12 @@ function posterUrl(slug: string, url: string) {
   return existsSync(mediaPath(slug, file)) ? mediaUrl(slug, file) : undefined;
 }
 
-function remoteSize({ slug, src, width, height }: MediaProps) {
-  if (!width || !height) {
-    throw new Error(`${slug}: eksternt bilde trenger width og height – ${src}`);
+/** Pikselmålene til et bilde: målt fra fila lokalt, ellers fra width/height */
+export function mediaSize({ slug, src, width, height }: Pick<MediaProps, "slug" | "src" | "width" | "height">) {
+  if (width && height) return { width, height };
+  if (!REMOTE.test(src) && !VIDEO.test(src)) {
+    const size = imageSize(readFileSync(mediaPath(slug, src)));
+    return { width: size.width, height: size.height };
   }
-  return { width, height };
+  throw new Error(`${slug}: ${src} trenger width og height`);
 }

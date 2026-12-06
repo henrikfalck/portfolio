@@ -1,9 +1,11 @@
+/* LG: kortet er 617px høyt (Figma), bildet tar det som er igjen etter teksten */
 .card {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--gutter);
   min-width: 0;
+  height: 617px;
 }
 
 /* Kun lenkede kort – WIP-kort er en <div> */
@@ -26,11 +28,6 @@ a.card:focus-visible .title {
   grid-column: span 3;
 }
 
-/* LG: kortet er 617px høyt (Figma), bildet tar det som er igjen etter teksten */
-.card {
-  height: 617px;
-}
-
 .media {
   position: relative;
   flex: 1;
@@ -50,12 +47,12 @@ a.card:focus-visible .title {
   line-height: 1.45;
 }
 
-.separator {
-  color: var(--color-navigation)
+.description {
+  color: var(--color-navigation);
 }
 
-.deliverables {
-  opacity: 0.7;
+.categories {
+  gap: var(--unit-50);
 }
 
 /* Tag/WIP i Figma */

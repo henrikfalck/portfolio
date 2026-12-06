@@ -1,105 +1,86 @@
 .main {
   display: flex;
   flex-direction: column;
-  gap: var(--section-gap);
-  padding: 0 var(--page-padding) var(--page-padding);
+  gap: var(--unit-600);
+  padding: var(--unit-600) var(--page-padding) var(--page-padding);
 }
 
-.hero {
-  position: relative;
-  height: 517px;
-  overflow: hidden;
-  border-radius: var(--radius-media);
-  background: var(--color-secondary);
-}
-
-.intro {
-  display: grid;
-  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-  column-gap: var(--grid-gutter);
-  row-gap: var(--gutter);
-  align-items: end;
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--unit-500);
 }
 
 .text {
-  grid-column: 1 / span 8;
-  max-width: 796px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-}
-
-.tag {
-  font-size: var(--text-base);
-  padding: var(--unit-50) var(--unit-100);
-  border: 1px solid var(--color-tertiary);
-  border-radius: var(--radius-tag);
-  line-height: 1;
+  gap: var(--unit-300);
 }
 
 .title {
-  margin-top: var(--unit-200);
   font-size: var(--text-5xl);
   line-height: 1.1;
   color: var(--color-black);
 }
 
+.categories {
+  max-width: 600px;
+}
+
 .lead {
-  margin-top: var(--space-30);
-  font-size: var(--text-xl);
+  max-width: 768px;
+  font-size: var(--unit-300);
   line-height: 1.3;
   color: var(--color-black);
 }
 
-.awards {
-  grid-column: 9 / span 4;
+.meta {
   display: flex;
-  flex-direction: column;
-  gap: var(--gutter);
+  flex-wrap: wrap;
+  gap: 0.75rem var(--gutter);
+  line-height: 1.5;
 }
 
-.label {
-  line-height: normal;
-  text-transform: uppercase;
+.meta div {
+  flex: 1 0 0;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--unit-50);
+}
+
+.meta dt {
   color: var(--color-navigation);
 }
 
-.logos {
-  display: flex;
-  gap: var(--unit-150);
-  list-style: none;
+.featured {
+  position: relative;
+  height: 640px;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  background: var(--color-secondary);
 }
 
-.logos img {
-  width: auto;
-  height: 48px;
-  max-width: 48px;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
-
+/* To kolonner: liggende bilder spenner over begge (se MdxComponents) */
 .gallery {
-  display: flex;
-  flex-direction: column;
-  gap: var(--grid-gutter);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--unit-300) var(--gutter);
+  align-items: start;
 }
 
-/* MD: priser under teksten */
-@media (max-width: 1023px) {
-  .text,
-  .awards {
-    grid-column: 1 / -1;
-  }
-}
-
-/* SM: lavere hero, mindre tittel og ingress, egen toppmarg under den flytende headeren */
+/* SM: lavere bilde, mindre tittel og ingress, egen toppmarg under den flytende headeren */
 @media (max-width: 599px) {
   .main {
     padding-top: var(--unit-800);
   }
 
-  .hero {
+  .featured {
     height: 310px;
+  }
+
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .title {
@@ -107,12 +88,6 @@
   }
 
   .lead {
-    margin-top: var(--unit-200);
     font-size: var(--unit-200);
-  }
-
-  .logos img {
-    height: 40px;
-    max-width: 40px;
   }
 }

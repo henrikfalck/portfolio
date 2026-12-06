@@ -1,0 +1,37 @@
+/* Over headeren, rett under menyen */
+.region {
+  position: fixed;
+  top: calc(var(--unit-250) + var(--nav-height) + var(--unit-100));
+  right: var(--page-padding);
+  z-index: 20;
+}
+
+.toast {
+  padding: var(--unit-50) var(--unit-100);
+  border-radius: var(--radius-tag);
+  background: var(--color-primary);
+  color: var(--color-background);
+  animation: toast-in 200ms var(--ease-out-soft);
+}
+
+.toast a {
+  text-decoration: underline;
+}
+
+/* «Skru av animasjoner» (data-paused, se MotionProvider) og prefers-reduced-motion */
+:global([data-paused]) .toast {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--unit-100) * -1);
+  }
+}

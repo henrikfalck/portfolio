@@ -1,63 +1,61 @@
 .footer {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: var(--default-gutter);
-  row-gap: var(--margin);
+  display: flex;
+  flex-direction: column;
+  gap: var(--unit-300);
   padding: var(--page-padding);
   background: var(--color-black);
   color: var(--color-secondary);
   line-height: normal;
-  /* ExternalLink på mørk bakgrunn: Secondary i stedet for Primary */
+  /* ExternalLink på mørk bakgrunn */
   --link-text: var(--color-secondary);
   --link-line: rgba(242, 242, 239, 0.7);
   --link-line-pressed: #fff;
   --link-pressed: rgba(255, 255, 255, 0.1);
 }
 
-.text {
-  grid-column: 1 / span 2;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-24);
+.contact,
+.bottom {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--default-gutter);
 }
 
-.group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--unit-100);
+.contact {
+  column-gap: var(--gutter);
+  row-gap: var(--unit-100);
+  align-items: start;
 }
 
-/* LG: bryteren står nederst, på linje med bunnen av monogrammet */
-@media (min-width: 1024px) {
-  .motionToggle {
-    margin-top: auto;
-  }
-}
-
-.muted {
-  opacity: 0.7;
+.motionToggle {
+  align-self: end;
 }
 
 .monogram {
   grid-column: 3 / span 2;
-  /* MD: står nederst, på linje med bryteren */
-  align-self: end;
   width: 100%;
   height: auto;
 }
 
-/* Nettbrett (padding kommer fra --page-padding): samme 4 kolonner som desktop */
+@media (max-width: 1023px) {
+  .contact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
-/* Mobil: én kolonne, monogrammet under teksten */
 @media (max-width: 599px) {
   .footer {
-    row-gap: var(--gutter);
     /* Plass til den faste navigasjonen nederst på skjermen */
-    padding-bottom: calc(var(--page-padding) + var(--unit-200) * 1.45 + var(--unit-25) + var(--unit-50) * 2 + var(--unit-100));
+    padding-bottom: calc(var(--page-padding) + var(--nav-height) + var(--unit-100));
   }
 
-  .text,
+  .contact,
+  .bottom {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--gutter);
+  }
+
   .monogram {
-    grid-column: 1 / -1;
+    grid-column: 1;
+    order: -1;
   }
 }

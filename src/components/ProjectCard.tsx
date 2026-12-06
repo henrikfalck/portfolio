@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Media } from "./Media";
-import { Tag } from "./Tag";
+import { Categories, Tag } from "./Tag";
 import type { Project } from "@/lib/projects";
 import styles from "./ProjectCard.module.css";
 
@@ -32,16 +32,11 @@ export function ProjectCard({ project, priority, isNew }: ProjectCardProps) {
           {project.client}
           {/* Skjermlesere leser «Berg B: Et kvalitetsstempel …» i stedet for pilen */}
           <span className="visually-hidden">:</span>{" "}
-          <span className={styles.separator} aria-hidden="true">
-            →
-          </span>{" "}
-          {project.description}
+          <span className={styles.description}>
+            <span aria-hidden="true">→</span> {project.description}
+          </span>
         </h2>
-        {project.deliverables.length > 0 && (
-          <p className={`${styles.deliverables} semi-mono`}>
-            {project.deliverables.join(", ")}
-          </p>
-        )}
+        <Categories items={project.categories} className={styles.categories} />
       </div>
       {project.wip && <span className={`${styles.badge} mono`}>WIP</span>}
       {isNew && !project.wip && <Tag className={styles.newTag}>Nytt prosjekt</Tag>}

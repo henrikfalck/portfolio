@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useMotionPaused } from "./MotionProvider";
+import { useMotion } from "./MotionProvider";
 
 type VideoProps = {
   src: string;
@@ -16,7 +16,7 @@ type VideoProps = {
  */
 export function Video({ src, poster, className }: VideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
-  const paused = useMotionPaused();
+  const { paused } = useMotion();
   const [visible, setVisible] = useState(false);
   const shouldPlay = visible && !paused;
 
