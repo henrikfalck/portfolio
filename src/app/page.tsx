@@ -20,9 +20,9 @@ export default function Home() {
             Henrik Falck Mentzoni (* 1996) er en frilans grafisk designer med fokus på visuelle
             identiteter og skriftdesign.
           </h1>
-          <p className={`${styles.status} mono load-in`} style={{ "--i": 1 } as CSSProperties}>
+          {/* <p className={`${styles.status} mono load-in`} style={{ "--i": 1 } as CSSProperties}>
             Ledig for oppdrag
-          </p>
+          </p> */}
           <div className={`${styles.services} load-in`} style={{ "--i": 2 } as CSSProperties}>
             <h2 className="label">Tjenester</h2>
             <Categories items={SERVICES} />
