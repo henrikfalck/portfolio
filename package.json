@@ -2,6 +2,9 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "sync-media": "node scripts/sync-media.mjs",
     "predev": "npm run sync-media",
