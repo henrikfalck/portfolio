@@ -65,6 +65,13 @@
   grid-template-columns: 2fr 1fr 1fr;
 }
 
+/* LG: portrettet er absolutt plassert, så siden må være minst like høy som det */
+@media (min-width: 1024px) {
+  .main {
+    min-height: calc(var(--unit-500) + 720px + var(--page-padding));
+  }
+}
+
 /* MD: portrettet ligger mellom skills og utmerkelser, høyrejustert */
 @media (max-width: 1023px) {
   .main > :not(.image) {

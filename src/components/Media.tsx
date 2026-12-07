@@ -54,7 +54,7 @@ export function Media(props: MediaProps) {
 
   const media = VIDEO.test(src) ? (
     // Videoene er dekorative – overskriften ved siden av beskriver prosjektet
-    <Video className={animatedClasses} src={url} poster={backup && mediaUrl(slug, backup)} />
+    <Video className={animatedClasses} src={url} poster={backup && mediaUrl(slug, backup)} preload={backup ? "none" : "metadata"} />
   ) : (
     image(src, url, animatedClasses, priority)
   );

@@ -6,6 +6,8 @@ import { useMotion } from "./MotionProvider";
 type VideoProps = {
   src: string;
   poster?: string;
+  /** «none» når reservebildet allerede dekker det besøkende ser før play */
+  preload?: "none" | "metadata";
   className?: string;
 };
 
@@ -14,7 +16,7 @@ type VideoProps = {
  * besøkende har skrudd av animasjoner (se MotionProvider).
  * Uten autoPlay i HTML-en, så den ikke starter før innstillingen er lest.
  */
-export function Video({ src, poster, className }: VideoProps) {
+export function Video({ src, poster, preload = "metadata", className }: VideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const { paused } = useMotion();
   const [visible, setVisible] = useState(false);
@@ -46,7 +48,7 @@ export function Video({ src, poster, className }: VideoProps) {
       muted
       loop
       playsInline
-      preload="metadata"
+      preload={preload}
       poster={poster}
       aria-hidden="true"
       // VideoUnlock prøver igjen ved første trykk hvis nettleseren blokkerte play()
