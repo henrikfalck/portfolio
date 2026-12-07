@@ -85,7 +85,7 @@
 
   .nav {
     position: fixed;
-    left: var(--page-padding);
+    right: var(--page-padding);
     bottom: var(--unit-100);
   }
 }

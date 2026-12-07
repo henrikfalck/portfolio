@@ -1,4 +1,4 @@
-/* LG: kortet er 617px høyt (Figma), bildet tar det som er igjen etter teksten */
+/* Kortet er 617px høyt (Figma), bildet tar det som er igjen etter teksten */
 .card {
   position: relative;
   display: flex;
@@ -76,12 +76,8 @@ a.card:focus-visible .title {
   left: var(--unit-100);
 }
 
-/* MD: store kort over hele bredden, resten i to kolonner. Høyden følger bildet */
+/* MD: store kort over hele bredden, resten i to kolonner */
 @media (max-width: 1023px) {
-  .card {
-    height: auto;
-  }
-
   .large {
     grid-column: 1 / -1;
   }
@@ -89,15 +85,6 @@ a.card:focus-visible .title {
   .medium,
   .small {
     grid-column: span 1;
-  }
-
-  .media {
-    flex: none;
-    aspect-ratio: 352 / 390;
-  }
-
-  .large .media {
-    aspect-ratio: 720 / 380;
   }
 }
 
@@ -107,10 +94,5 @@ a.card:focus-visible .title {
   .medium,
   .small {
     grid-column: 1 / -1;
-  }
-
-  .media,
-  .large .media {
-    aspect-ratio: 396 / 320;
   }
 }

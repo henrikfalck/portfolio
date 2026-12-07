@@ -35,15 +35,13 @@
 }
 
 .meta {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem var(--gutter);
   line-height: 1.5;
 }
 
 .meta div {
-  flex: 1 0 0;
-  min-width: 200px;
   display: flex;
   flex-direction: column;
   gap: var(--unit-50);
@@ -69,25 +67,23 @@
   align-items: start;
 }
 
-/* SM: lavere bilde, mindre tittel og ingress, egen toppmarg under den flytende headeren */
-@media (max-width: 599px) {
-  .main {
-    padding-top: var(--unit-800);
-  }
-
-  .featured {
-    height: 310px;
-  }
-
-  .gallery {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .title {
-    font-size: var(--unit-500);
+@media (max-width: 1023px) {
+  .meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .lead {
-    font-size: var(--unit-200);
+    font-size: var(--unit-250);
+  }
+}
+
+/* SM: mindre tittel og ingress, egen toppmarg under den flytende headeren */
+@media (max-width: 599px) {
+  .main {
+    padding-top: calc(var(--unit-200) + var(--unit-600));
+  }
+
+  .title {
+    font-size: var(--unit-600);
   }
 }

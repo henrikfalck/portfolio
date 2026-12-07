@@ -13,7 +13,7 @@ type ProjectGridProps = {
 
 export function ProjectGrid({ projects, title, priorityFirst, newSlug }: ProjectGridProps) {
   return (
-    <div className={styles.grid}>
+    <div className={title ? `${styles.grid} ${styles.related}` : styles.grid}>
       {title && <h2 className={styles.title}>{title}</h2>}
       {projects.map((project, i) => (
         <ProjectCard

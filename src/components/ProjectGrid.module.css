@@ -13,25 +13,34 @@
   color: var(--color-black);
 }
 
-/* MD: to kolonner, SM: én kolonne */
+/* «Lignende prosjekter»: to like brede kort, uansett størrelse */
+.related > :not(.title) {
+  grid-column: span 4;
+}
+
+/* MD: to kolonner, SM: én (lignende prosjekter står fortsatt i to) */
 @media (max-width: 1023px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: var(--gutter);
   }
 
-  /* Tittelen holder 32px avstand til kortene selv om radene bare har 16px */
-  .title {
-    margin-bottom: calc(var(--margin) - var(--gutter));
+  .related > :not(.title) {
+    grid-column: span 1;
   }
 }
 
 @media (max-width: 599px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--gutter);
   }
 
+  .related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Tittelen holder 32px avstand til kortene selv om radene bare har 16px */
   .title {
-    margin-bottom: 0;
+    margin-bottom: calc(var(--margin) - var(--gutter));
   }
 }

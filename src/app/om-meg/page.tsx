@@ -70,26 +70,26 @@ export default function AboutPage() {
     <PageTransition>
       <main className={styles.main}>
         <h1 className="visually-hidden">Om meg</h1>
-        <div className={styles.content}>
-          <div className={styles.intro}>
-            <div className={styles.bio}>
-              <MDXRemote source={strippedSource} />
-            </div>
-            <LinkRow links={frontmatter.links ?? []} />
+        <div className={styles.intro}>
+          <div className={styles.bio}>
+            <MDXRemote source={strippedSource} />
           </div>
-          {frontmatter.skills && (
-            <section className={styles.section}>
-              <h2 className="label">Skills</h2>
-              <Categories items={frontmatter.skills} />
-            </section>
-          )}
-          <Table
-            title="Utmerkelser & nominasjoner"
-            rows={frontmatter.awards ?? []}
-            className={styles.awards}
-          />
-          <Table title="CV" rows={frontmatter.cv ?? []} className={styles.cv} />
+          <LinkRow links={frontmatter.links ?? []} />
         </div>
+        {frontmatter.skills && (
+          <section className={styles.section}>
+            <h2 className="label">Skills</h2>
+            <Categories items={frontmatter.skills} />
+          </section>
+        )}
+        {/* Plassholder til portrettet */}
+        <div className={styles.image} aria-hidden="true" />
+        <Table
+          title="Utmerkelser & nominasjoner"
+          rows={frontmatter.awards ?? []}
+          className={styles.awards}
+        />
+        <Table title="CV" rows={frontmatter.cv ?? []} className={styles.cv} />
       </main>
     </PageTransition>
   );

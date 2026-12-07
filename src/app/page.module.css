@@ -43,24 +43,9 @@
   gap: var(--unit-100);
 }
 
-@media (max-width: 1023px) {
-  .main {
-    gap: var(--section-gap);
-    padding-bottom: var(--unit-500);
-  }
-}
-
 /* SM: headeren ligger over innholdet, så siden får egen toppmarg */
 @media (max-width: 599px) {
   .main {
-    padding: var(--page-padding);
-  }
-
-  .intro {
-    padding-top: var(--unit-800);
-  }
-
-  .lead {
-    font-size: var(--unit-300);
+    padding-top: var(--page-padding);
   }
 }
