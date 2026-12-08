@@ -45,7 +45,7 @@ export type ProjectFrontmatter = {
   alt?: string;
   /** Kommer snart: kortet får «WIP»-merke og har ingen case-side */
   wip?: boolean;
-  /** false = prosjektet har ingen case-side (og er ikke WIP): kortet vises uten lenke */
+  /** true = prosjektet har en case-side og kortet lenker dit. Uten, eller false: kortet vises uten lenke */
   case?: boolean;
   /** Stort bilde på case-siden. Faller tilbake på cover. */
   hero?: string;
@@ -76,6 +76,11 @@ function readProject(slug: string): Project {
   if (!SIZES.includes(frontmatter.size)) {
     throw new Error(`${slug}/index.mdx: size må være ${SIZES.join(" | ")}`);
   }
+  for (const key of ["wip", "case"] as const) {
+    if (frontmatter[key] !== undefined && typeof frontmatter[key] !== "boolean") {
+      throw new Error(`${slug}/index.mdx: ${key} må være true eller false, uten anførselstegn`);
+    }
+  }
   const categories = frontmatter.categories ?? [];
   if (!Array.isArray(categories)) {
     throw new Error(`${slug}/index.mdx: categories må være en liste, f.eks. [Identitet, Logo]`);
@@ -99,8 +104,8 @@ function readProject(slug: string): Project {
   };
 }
 
-/** Har prosjektet en case-side å lenke til? */
-export const hasCase = (project: Project) => !project.wip && project.case !== false;
+/** Har prosjektet en case-side å lenke til? Kun med case: true, og aldri for WIP */
+export const hasCase = (project: Project) => project.case === true && !project.wip;
 
 /** Leser alle prosjekter én gang per render */
 export const getProjects = cache((): Project[] =>

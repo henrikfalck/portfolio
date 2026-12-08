@@ -28,7 +28,7 @@ categories: [Identitet, Logo]       # på prosjektkortet og case-siden, se under
 cover: cover.jpg                    # bilde eller video på prosjektkortet
 hero: hero.jpg                      # valgfri, stort bilde på case-siden (standard: cover)
 wip: false                          # true = «Kommer snart!», WIP-merke, ingen case-side
-case: true                          # false = ingen case-side, men ikke WIP: kortet har ingen lenke
+case: true                          # true = case-side og lenke fra kortet. Uten, eller false: ingen case, ingen lenke
 intro: Et digitalbyrå skulle …      # ingress på case-siden
 meta:                               # faktaboks på case-siden, – = vises ikke
   Kunde: Selvinitiert
