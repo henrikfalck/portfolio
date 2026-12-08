@@ -40,6 +40,7 @@ a.card:focus-visible .description {
 
 /* Navn og beskrivelse står på samme linje, men er egne elementer (overskrift og avsnitt) */
 .heading {
+  max-width: 75ch;
   line-height: 1.45;
 }
 
