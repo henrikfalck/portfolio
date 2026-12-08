@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Media } from "./Media";
 import { Categories, Tag } from "./Tag";
@@ -6,12 +7,17 @@ import styles from "./ProjectCard.module.css";
 
 type ProjectCardProps = {
   project: Project;
+  /** Kolonner kortet tar på desktop (av 8) og på MD (av 2), se ProjectGrid */
+  span: number;
+  tabletSpan: number;
   priority?: boolean;
   /** Viser «Nytt prosjekt»-tagg på kortet */
   isNew?: boolean;
 };
 
-export function ProjectCard({ project, priority, isNew }: ProjectCardProps) {
+export function ProjectCard({ project, span, tabletSpan, priority, isNew }: ProjectCardProps) {
+  const titleId = `${project.slug}-title`;
+  const descriptionId = `${project.slug}-description`;
   const content = (
     <>
       <div className={styles.media}>
@@ -25,14 +31,14 @@ export function ProjectCard({ project, priority, isNew }: ProjectCardProps) {
         />
       </div>
       <div className={styles.meta}>
-        <h2 className={styles.title}>
-          {project.client}
-          {/* Skjermlesere leser «Berg B: Et kvalitetsstempel …» i stedet for pilen */}
-          <span className="visually-hidden">:</span>{" "}
-          <span className={styles.description}>
+        <div className={styles.heading}>
+          <h2 id={titleId} className={styles.title}>
+            {project.client}
+          </h2>{" "}
+          <p id={descriptionId} className={styles.description}>
             <span aria-hidden="true">→</span> {project.description}
-          </span>
-        </h2>
+          </p>
+        </div>
         <Categories items={project.categories} className={styles.categories} />
       </div>
       {project.wip && <span className={`${styles.badge} mono`}>WIP</span>}
@@ -40,18 +46,33 @@ export function ProjectCard({ project, priority, isNew }: ProjectCardProps) {
     </>
   );
 
-  const className = `${styles.card} ${styles[project.size]}`;
+  const className = styles.card;
+  const style = { "--span": span, "--span-md": tabletSpan } as CSSProperties;
 
   if (project.wip || !CASES_PUBLISHED) {
     return (
-      <div className={className} data-cursor={project.wip ? "wip" : undefined} data-reveal>
+      <div
+        className={className}
+        style={style}
+        data-cursor={project.wip ? "wip" : undefined}
+        data-reveal
+      >
         {content}
       </div>
     );
   }
 
   return (
-    <Link href={`/prosjekter/${project.slug}`} className={className} data-cursor="link" data-reveal>
+    <Link
+      href={`/prosjekter/${project.slug}`}
+      className={className}
+      style={style}
+      // Lenkenavnet er prosjektnavnet; beskrivelsen leses som tilleggsinfo, ikke kategoriene
+      aria-labelledby={titleId}
+      aria-describedby={descriptionId}
+      data-cursor="link"
+      data-reveal
+    >
       {content}
     </Link>
   );

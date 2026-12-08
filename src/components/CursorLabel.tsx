@@ -6,7 +6,7 @@ import styles from "./CursorLabel.module.css";
 type Variant = "link" | "wip";
 
 const LABELS: Record<Variant, string> = {
-  link: "Gå til case →",
+  link: "Se prosjekt",
   wip: "Kommer snart!",
 };
 

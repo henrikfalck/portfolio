@@ -15,7 +15,20 @@
   background: linear-gradient(rgba(0, 0, 0, 0.05)), var(--color-secondary);
 }
 
-.link[aria-current="page"] {
+.link[aria-current] {
   background: var(--color-primary);
   color: var(--color-background);
+}
+
+/* Trykkflate på minst 44 × 44 px på berøringsskjermer, uten at pillen vokser */
+@media (pointer: coarse) {
+  .link {
+    position: relative;
+  }
+
+  .link::after {
+    content: "";
+    position: absolute;
+    inset: -10px -2px;
+  }
 }

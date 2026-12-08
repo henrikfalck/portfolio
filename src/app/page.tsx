@@ -17,7 +17,7 @@ export default function Home() {
       <main className={styles.main}>
         <section className={styles.intro}>
           <h1 className={`${styles.lead} load-in`}>
-            Henrik Falck Mentzoni (* 1996) er en frilans grafisk designer med fokus på visuelle
+            Henrik Falck Mentzoni (*&nbsp;1996) er en frilans grafisk designer med fokus på visuelle
             identiteter og skriftdesign.
           </h1>
           {/* <p className={`${styles.status} mono load-in`} style={{ "--i": 1 } as CSSProperties}>

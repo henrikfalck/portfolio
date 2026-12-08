@@ -15,7 +15,9 @@ export function Header() {
         <HeaderName />
       </div>
       <nav className={styles.nav} aria-label="Hovedmeny">
-        <NavLink href="/">Prosjekter</NavLink>
+        <NavLink href="/" section="/prosjekter">
+          Prosjekter
+        </NavLink>
         <NavLink href="/om-meg">Om meg</NavLink>
         <ContactLink />
       </nav>

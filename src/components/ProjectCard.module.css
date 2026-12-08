@@ -1,37 +1,36 @@
-/* Kortet er 617px høyt (Figma), bildet tar det som er igjen etter teksten */
+/*
+ * Kortet er et subgrid over to rader i gridet (bilde og tekst), så alle kort i samme
+ * rad får like høyt bilde og bildeteksten starter på samme sted (Figma: ca. 617 px totalt)
+ */
 .card {
+  --media-height: 500px;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--gutter);
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  grid-column: span var(--span, 4);
+  row-gap: var(--gutter);
   min-width: 0;
-  height: 617px;
+}
+
+a.card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-media);
 }
 
 /* Kun lenkede kort – WIP-kort er en <div> */
 a.card:hover .title,
-a.card:focus-visible .title {
+a.card:hover .description,
+a.card:focus-visible .title,
+a.card:focus-visible .description {
   text-decoration: underline;
   text-decoration-skip-ink: auto;
 }
 
-/* 8-kolonners grid på desktop */
-.large {
-  grid-column: span 5;
-}
-
-.medium {
-  grid-column: span 4;
-}
-
-.small {
-  grid-column: span 3;
-}
-
 .media {
   position: relative;
-  flex: 1;
-  min-height: 0;
+  min-height: var(--media-height);
   overflow: hidden;
   border-radius: var(--radius-media);
   background: var(--color-secondary);
@@ -43,8 +42,14 @@ a.card:focus-visible .title {
   gap: var(--unit-100);
 }
 
-.title {
+/* Navn og beskrivelse står på samme linje, men er egne elementer (overskrift og avsnitt) */
+.heading {
   line-height: 1.45;
+}
+
+.title,
+.description {
+  display: inline;
 }
 
 .description {
@@ -76,23 +81,16 @@ a.card:focus-visible .title {
   left: var(--unit-100);
 }
 
-/* MD: store kort over hele bredden, resten i to kolonner */
+/* MD: to kolonner */
 @media (max-width: 1023px) {
-  .large {
-    grid-column: 1 / -1;
-  }
-
-  .medium,
-  .small {
-    grid-column: span 1;
+  .card {
+    grid-column: span var(--span-md, 1);
   }
 }
 
 /* SM: én kolonne */
 @media (max-width: 599px) {
-  .large,
-  .medium,
-  .small {
+  .card {
     grid-column: 1 / -1;
   }
 }
