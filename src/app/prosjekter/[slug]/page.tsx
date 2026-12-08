@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
 import rehypeUnwrapImages from "rehype-unwrap-images";
@@ -46,14 +47,14 @@ export default async function CasePage(props: PageProps<"/prosjekter/[slug]">) {
     <PageTransition>
       <main className={styles.main}>
         <header className={styles.header}>
-          <div className={styles.text}>
+          <div className={`${styles.text} load-in`}>
             <h1 className={styles.title}>{project.client}</h1>
             <Categories items={project.categories} className={styles.categories} />
             {project.intro && <p className={styles.lead}>{project.intro}</p>}
           </div>
 
           {meta.length > 0 && (
-            <dl className={styles.meta}>
+            <dl className={`${styles.meta} load-in`} style={{ "--i": 2 } as CSSProperties}>
               {meta.map(([key, value]) => (
                 <div key={key}>
                   <dt className="mono">{key}</dt>
@@ -63,7 +64,7 @@ export default async function CasePage(props: PageProps<"/prosjekter/[slug]">) {
             </dl>
           )}
 
-          <div className={styles.featured}>
+          <div className={`${styles.featured} load-in`} style={{ "--i": 3 } as CSSProperties}>
             <Media
               slug={slug}
               src={project.hero ?? project.cover}

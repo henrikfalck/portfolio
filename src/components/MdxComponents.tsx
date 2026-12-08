@@ -23,7 +23,7 @@ function Figure({ slug, caption, ...media }: FigureProps) {
   const landscape = isLandscape({ slug, ...media });
 
   return (
-    <figure className={landscape ? styles.wide : styles.figure}>
+    <figure className={landscape ? styles.wide : styles.figure} data-reveal>
       <Media
         slug={slug}
         {...media}
