@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { CASES_PUBLISHED, getProjects } from "@/lib/projects";
+import { CASES_PUBLISHED, getProjects, hasCase } from "@/lib/projects";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Case-sidene er noindex til de er publisert, så de hører ikke hjemme her
   const cases = CASES_PUBLISHED
     ? getProjects()
-        .filter((project) => !project.wip)
+        .filter(hasCase)
         .map((project) => `/prosjekter/${project.slug}`)
     : [];
 

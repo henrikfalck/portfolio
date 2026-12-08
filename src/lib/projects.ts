@@ -43,7 +43,10 @@ export type ProjectFrontmatter = {
   cover: string;
   /** Alt-tekst for cover-bildet på forsiden. Videoer er dekorative og trenger ikke */
   alt?: string;
+  /** Kommer snart: kortet får «WIP»-merke og har ingen case-side */
   wip?: boolean;
+  /** false = prosjektet har ingen case-side (og er ikke WIP): kortet vises uten lenke */
+  case?: boolean;
   /** Stort bilde på case-siden. Faller tilbake på cover. */
   hero?: string;
   intro?: string;
@@ -95,6 +98,9 @@ function readProject(slug: string): Project {
     source: strippedSource,
   };
 }
+
+/** Har prosjektet en case-side å lenke til? */
+export const hasCase = (project: Project) => !project.wip && project.case !== false;
 
 /** Leser alle prosjekter én gang per render */
 export const getProjects = cache((): Project[] =>

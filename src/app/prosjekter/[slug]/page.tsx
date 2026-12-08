@@ -8,14 +8,14 @@ import { getMdxComponents } from "@/components/MdxComponents";
 import { PageTransition } from "@/components/PageTransition";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { Categories } from "@/components/Tag";
-import { CASES_PUBLISHED, META_KEYS, getProject, getProjects, getRelatedProjects } from "@/lib/projects";
+import { CASES_PUBLISHED, META_KEYS, hasCase, getProject, getProjects, getRelatedProjects } from "@/lib/projects";
 import styles from "./page.module.css";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getProjects()
-    .filter((project) => !project.wip)
+    .filter(hasCase)
     .map((project) => ({ slug: project.slug }));
 }
 
@@ -34,7 +34,7 @@ export async function generateMetadata(props: PageProps<"/prosjekter/[slug]">): 
 export default async function CasePage(props: PageProps<"/prosjekter/[slug]">) {
   const { slug } = await props.params;
   const project = getProject(slug);
-  if (!project || project.wip) notFound();
+  if (!project || !hasCase(project)) notFound();
 
   const related = getRelatedProjects(project);
   const meta = META_KEYS.flatMap((key) => {

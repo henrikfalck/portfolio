@@ -27,7 +27,8 @@ size: large                         # large (5/8) | medium (4/8) | small (3/8)
 categories: [Identitet, Logo]       # på prosjektkortet og case-siden, se under
 cover: cover.jpg                    # bilde eller video på prosjektkortet
 hero: hero.jpg                      # valgfri, stort bilde på case-siden (standard: cover)
-wip: false                          # true = ikke klikkbar, «Kommer snart!»
+wip: false                          # true = «Kommer snart!», WIP-merke, ingen case-side
+case: true                          # false = ingen case-side, men ikke WIP: kortet har ingen lenke
 intro: Et digitalbyrå skulle …      # ingress på case-siden
 meta:                               # faktaboks på case-siden, – = vises ikke
   Kunde: Selvinitiert
