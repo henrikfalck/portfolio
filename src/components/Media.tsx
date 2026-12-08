@@ -77,6 +77,15 @@ function backupFile(slug: string, url: string) {
   return existsSync(mediaPath(slug, file)) ? file : undefined;
 }
 
+/** Sideforholdet til et bilde, eller til reservebildet hvis det er en video. Ukjent for video uten reservebilde */
+export function mediaRatio({ slug, src, width, height }: Pick<MediaProps, "slug" | "src" | "width" | "height">) {
+  const backup = ANIMATED.test(src) && backupFile(slug, REMOTE.test(src) ? src : mediaUrl(slug, src));
+  const file = backup || (VIDEO.test(src) ? undefined : src);
+  if (!file) return undefined;
+  const size = mediaSize({ slug, src: file, width, height });
+  return `${size.width} / ${size.height}`;
+}
+
 /** Pikselmålene til et bilde: målt fra fila lokalt, ellers fra width/height */
 export function mediaSize({ slug, src, width, height }: Pick<MediaProps, "slug" | "src" | "width" | "height">) {
   if (width && height) return { width, height };

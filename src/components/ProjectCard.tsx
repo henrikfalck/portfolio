@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { Media } from "./Media";
+import { Media, mediaRatio } from "./Media";
 import { Categories, Tag } from "./Tag";
 import { CASES_PUBLISHED, type Project } from "@/lib/projects";
 import styles from "./ProjectCard.module.css";
@@ -20,7 +20,7 @@ export function ProjectCard({ project, span, tabletSpan, priority, isNew }: Proj
   const descriptionId = `${project.slug}-description`;
   const content = (
     <>
-      <div className={styles.media}>
+      <div className={styles.media} style={{ aspectRatio: mediaRatio({ slug: project.slug, src: project.cover }) }}>
         <Media
           slug={project.slug}
           src={project.cover}
