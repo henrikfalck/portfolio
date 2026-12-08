@@ -11,20 +11,26 @@ type ProjectGridProps = {
   newSlug?: string;
 };
 
-type Layout = { columns: number; span: Record<ProjectSize, number> };
+type Layout = {
+  columns: number;
+  span: Record<ProjectSize, number>;
+  /** Rader med like store kort beholder størrelsen i stedet for å fylle bredden */
+  keepEqualRows: boolean;
+};
 
 /** 8 kolonner på desktop, 2 på MD (store kort over hele bredden) */
-const DESKTOP: Layout = { columns: 8, span: { large: 5, medium: 4, small: 3 } };
-const TABLET: Layout = { columns: 2, span: { large: 2, medium: 1, small: 1 } };
+const DESKTOP: Layout = { columns: 8, span: { large: 5, medium: 4, small: 3 }, keepEqualRows: true };
+const TABLET: Layout = { columns: 2, span: { large: 2, medium: 1, small: 1 }, keepEqualRows: false };
 
-/** Kolonner per kort. Kortene fyller rader, og kolonner som blir til overs går til det smaleste kortet i raden */
-function columnSpans(projects: Project[], { columns, span }: Layout) {
+/** Kolonner per kort. Rader med ulike kort fylles, og kolonner som blir til overs går til det smaleste kortet */
+function columnSpans(projects: Project[], { columns, span, keepEqualRows }: Layout) {
   const spans: number[] = [];
   let row: number[] = [];
   const used = () => row.reduce((sum, n) => sum + n, 0);
 
   const flush = () => {
-    for (let free = columns - used(); free > 0; free--) {
+    const equal = row.every((n) => n === row[0]);
+    for (let free = keepEqualRows && equal ? 0 : columns - used(); free > 0; free--) {
       row[row.indexOf(Math.min(...row))]++;
     }
     spans.push(...row);
