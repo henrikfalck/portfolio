@@ -33,9 +33,9 @@
 
   /* Layout (Figma: Layout/*). Verdier som skifter per modus (LG/MD/SM) overstyres under. */
   --page-padding: 2rem;
-  /* Innholdet er maks 1560 px bredt og sentrert. Marg til sidene: bruk denne der --page-padding var
+  /* Innholdet er maks 2560 px bredt og sentrert. Marg til sidene: bruk denne der --page-padding var
      horisontal. 100 % løses opp der den brukes, så sizes i ProjectGrid og page.tsx må følge tallet */
-  --page-inline: max(var(--page-padding), calc((100% - 1560px) / 2));
+  --page-inline: max(var(--page-padding), calc((100% - 2560px) / 2));
   --gutter: 1rem;
   --default-gutter: 0.5rem;
   --margin: 2rem;
