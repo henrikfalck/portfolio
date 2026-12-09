@@ -70,7 +70,8 @@ export default async function CasePage(props: PageProps<"/prosjekter/[slug]">) {
               src={project.hero ?? project.cover}
               alt=""
               fill
-              sizes="100vw"
+              // Hele innholdsbredden: bildet går ikke ut i kantene (--page-padding)
+              sizes="(max-width: 599px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), calc(100vw - 64px)"
               priority
             />
           </div>

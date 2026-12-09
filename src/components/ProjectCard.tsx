@@ -10,12 +10,14 @@ type ProjectCardProps = {
   /** Kolonner kortet tar på desktop (av 8) og på MD (av 2), se ProjectGrid */
   span: number;
   tabletSpan: number;
+  /** Bildets bredde per skjermstørrelse, se ProjectGrid */
+  sizes: string;
   priority?: boolean;
   /** Viser «Nytt prosjekt»-tagg på kortet */
   isNew?: boolean;
 };
 
-export function ProjectCard({ project, span, tabletSpan, priority, isNew }: ProjectCardProps) {
+export function ProjectCard({ project, span, tabletSpan, sizes, priority, isNew }: ProjectCardProps) {
   const titleId = `${project.slug}-title`;
   const descriptionId = `${project.slug}-description`;
   const content = (
@@ -26,7 +28,7 @@ export function ProjectCard({ project, span, tabletSpan, priority, isNew }: Proj
           src={project.cover}
           alt={project.alt ?? ""}
           fill
-          sizes="(max-width: 1023px) 100vw, 60vw"
+          sizes={sizes}
           priority={priority}
         />
       </div>
