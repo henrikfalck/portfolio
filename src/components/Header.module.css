@@ -8,7 +8,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--unit-200);
-  padding: var(--unit-250) var(--page-padding);
+  padding: var(--unit-250) var(--page-inline);
 }
 
 .identity,

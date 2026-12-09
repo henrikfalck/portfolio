@@ -2,7 +2,7 @@
 .region {
   position: fixed;
   top: calc(var(--unit-250) + var(--nav-height) + var(--unit-100));
-  right: var(--page-padding);
+  right: var(--page-inline);
   z-index: 20;
 }
 

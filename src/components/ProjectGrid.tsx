@@ -17,9 +17,10 @@ const TABLET: Record<ProjectSize, number> = { large: 2, medium: 1, small: 1 };
 
 /**
  * `sizes` for et kort som spenner `n` av `k` kolonner: (innholdsbredde + gutter) * n/k - gutter.
- * Marg og gutter er de samme som i globals.css, i px fordi sizes ikke kjenner rot-fonten.
+ * Marg, gutter og maks innholdsbredde (1560) er de samme som i globals.css, i px fordi sizes ikke kjenner rot-fonten.
  */
-const cardWidth = (n: number, k: number, pad: number) => `calc((100vw - ${2 * pad - 16}px) * ${n / k} - 16px)`;
+const cardWidth = (n: number, k: number, pad: number) =>
+  `calc((min(100vw - ${2 * pad}px, 1560px) + 16px) * ${n / k} - 16px)`;
 
 export function ProjectGrid({ projects, title, priorityFirst, newSlug }: ProjectGridProps) {
   // «Lignende prosjekter» står i to kolonner også på SM
