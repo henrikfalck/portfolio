@@ -1,4 +1,5 @@
 import type { Project, ProjectSize } from "@/lib/projects";
+import { columnSizes } from "@/lib/layout";
 import { ProjectCard } from "./ProjectCard";
 import styles from "./ProjectGrid.module.css";
 
@@ -15,13 +16,6 @@ type ProjectGridProps = {
 const DESKTOP: Record<ProjectSize, number> = { large: 5, medium: 4, small: 3 };
 const TABLET: Record<ProjectSize, number> = { large: 2, medium: 1, small: 1 };
 
-/**
- * `sizes` for et kort som spenner `n` av `k` kolonner: (innholdsbredde + gutter) * n/k - gutter.
- * Marg, gutter og maks innholdsbredde (2560) er de samme som i globals.css, i px fordi sizes ikke kjenner rot-fonten.
- */
-const cardWidth = (n: number, k: number, pad: number) =>
-  `calc((min(100vw - ${2 * pad}px, 2560px) + 16px) * ${n / k} - 16px)`;
-
 export function ProjectGrid({ projects, title, priorityFirst, newSlug }: ProjectGridProps) {
   // «Lignende prosjekter» står i to kolonner også på SM
   const smColumns = title ? 2 : 1;
@@ -34,11 +28,7 @@ export function ProjectGrid({ projects, title, priorityFirst, newSlug }: Project
           project={project}
           span={DESKTOP[project.size]}
           tabletSpan={TABLET[project.size]}
-          sizes={[
-            `(max-width: 599px) ${cardWidth(1, smColumns, 16)}`,
-            `(max-width: 1023px) ${cardWidth(TABLET[project.size], 2, 24)}`,
-            cardWidth(DESKTOP[project.size], 8, 32),
-          ].join(", ")}
+          sizes={columnSizes([1, smColumns], [TABLET[project.size], 2], [DESKTOP[project.size], 8])}
           priority={priorityFirst && i === 0}
           isNew={project.slug === newSlug}
         />

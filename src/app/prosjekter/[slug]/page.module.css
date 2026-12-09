@@ -53,7 +53,8 @@
 
 .featured {
   position: relative;
-  height: 640px;
+  /* 640 px opp til Figma-bredden, så høyere på brede skjermer så bildet ikke blir en stripe */
+  height: clamp(640px, 44vw, 1100px);
   overflow: hidden;
   border-radius: var(--radius-media);
   background: var(--color-secondary);

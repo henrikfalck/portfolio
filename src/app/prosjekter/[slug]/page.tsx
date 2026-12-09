@@ -8,7 +8,8 @@ import { getMdxComponents } from "@/components/MdxComponents";
 import { PageTransition } from "@/components/PageTransition";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { Categories } from "@/components/Tag";
-import { CASES_PUBLISHED, META_KEYS, hasCase, getProject, getProjects, getRelatedProjects } from "@/lib/projects";
+import { columnSizes } from "@/lib/layout";
+import { META_KEYS, hasCase, getProject, getProjects, getRelatedProjects } from "@/lib/projects";
 import styles from "./page.module.css";
 
 export const dynamicParams = false;
@@ -26,8 +27,6 @@ export async function generateMetadata(props: PageProps<"/prosjekter/[slug]">): 
   return {
     title: project.client,
     description: project.intro,
-    // Uferdige case-sider skal ikke dukke opp i søk
-    ...(!CASES_PUBLISHED && { robots: { index: false, follow: false } }),
   };
 }
 
@@ -70,8 +69,8 @@ export default async function CasePage(props: PageProps<"/prosjekter/[slug]">) {
               src={project.hero ?? project.cover}
               alt=""
               fill
-              // Hele innholdsbredden: bildet går ikke ut i kantene (--page-padding)
-              sizes="(max-width: 599px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), min(100vw - 64px, 2560px)"
+              // Hele innholdsbredden: bildet går ikke ut i kantene
+              sizes={columnSizes([1, 1], [1, 1], [1, 1])}
               priority
             />
           </div>

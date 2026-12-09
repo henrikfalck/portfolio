@@ -9,7 +9,7 @@ Du tar over arbeidet med porteføljesiden min. Les denne instruksjonen, `AGENTS.
 ## Prosjektet
 
 - Norsk porteføljeside, live på **henrikfalck.no** (Vercel, GitHub-repo `henrikfalck/portfolio`, privat).
-- **Next.js 16.3.7** (App Router, Turbopack), React 19.2, TypeScript, **CSS Modules** (ingen Tailwind), innhold i **MDX** via `next-mdx-remote-client`. Ingen CMS.
+- **Next.js 16.4.6** (App Router, Turbopack), React 19.2, TypeScript, **CSS Modules** (ingen Tailwind), innhold i **MDX** via `next-mdx-remote-client`. Ingen CMS.
 - Next 16 har brytende endringer. Les relevant guide i `node_modules/next/dist/docs/` før du skriver Next-kode. Eksempler: `PageProps`/`LayoutProps` er genererte globale typer, `Image` bruker `loading="eager"` + `fetchPriority="high"` i stedet for `priority`, og `images.remotePatterns` tar `new URL(...)`.
 - Design: Figma-fil **`gP80ThSOQhbvpsDu7Q2IRZ`** («Portefølje web»). Komponentsiden er node `91:647`. Frames finnes i tre viewports, LG, MD og SM.
 
@@ -23,14 +23,15 @@ Du tar over arbeidet med porteføljesiden min. Les denne instruksjonen, `AGENTS.
 
 - `content/projects/<slug>/index.mdx` er prosjektene (frontmatter er dokumentert i README), med mediefiler i samme mappe. Store videoer ligger i Vercel Blob (full URL i `cover`/`src`).
 - `content/om-meg.mdx` inneholder bio, `links` (kontaktlenker), `skills` (vises som «Fagområder») og CV.
-- `src/lib/projects.ts` leser prosjektene. Flagget **`CASES_PUBLISHED`** (false) styrer både om prosjektkortene lenker til case-sidene og `noindex` på `/prosjekter/*`. Flagget finnes foreløpig bare på `main`, se åpne saker.
+- `src/lib/projects.ts` leser prosjektene. Om et prosjekt har case-side og lenke styres per prosjekt i frontmatter (`case: true`, `wip: true`, `hero:`, se README). Det finnes ikke lenger noe globalt `CASES_PUBLISHED`-flagg, og case-sidene har ikke `noindex`. Sitemapen tar med prosjektene som har `case: true`.
+- `src/lib/layout.ts` regner ut `sizes` for bilder (kort og hero) fra kolonner, marg og gutter. Tallene må holdes lik `globals.css`.
 - `src/components/`:
   - `Media` (bilde/GIF/video, lokal eller Blob; video får automatisk `<videonavn>.poster.jpg` fra prosjektmappen som stillbilde)
   - `Video`
   - `MotionProvider` + `MotionToggle` (bryteren «Skru av animasjoner» i footeren, WCAG 2.2.2)
   - `VideoUnlock` (starter videoer ved første trykk når strømsparing blokkerer autoplay)
   - `ScrollReveal`, `PageTransition` (React `<ViewTransition>`, må ligge i hver `page.tsx`)
-  - `ExternalLink`/`LinkRow`, `NavLink`, `Tag`, `ProjectCard`/`ProjectGrid`, `Header`, `Footer`, `CursorLabel`, `RotatingMonogram`
+  - `ExternalLink`, `ContactLink`, `NavLink`, `Tag`, `ProjectCard`/`ProjectGrid`, `Header`, `Footer`, `CursorLabel`, `Monogram`
 - `src/app/test/` og `public/test/` er mine eksperimenter. **Skal aldri committes.**
 
 ## Kodestil
@@ -40,7 +41,7 @@ Du tar over arbeidet med porteføljesiden min. Les denne instruksjonen, `AGENTS.
 - **Kun tokens, ingen hardkodede px.** Alle størrelser bruker `rem`-variabler som speiler Figma-variablene:
   - `--unit-25` … `--unit-800`, `--unit-full`
   - `--text-*`
-  - `--page-padding`, `--grid-columns`, `--grid-gutter`, `--gutter`, `--default-gutter`, `--margin`, `--section-gap`
+  - `--page-padding`, `--page-inline` (sidemarg som holder innholdet på maks 2560 px og sentrert; bruk den i stedet for `--page-padding` på horisontal padding), `--gutter`, `--default-gutter`, `--margin`, `--section-gap`
   - `--radius-*`, `--space-*`
   - Farger: `--color-primary`, `background`, `secondary`, `tertiary`, `tertiary-semi`, `surface`, `navigation`, `black`
   - Motion: `--ease-out-soft`, `--motion-*`, `--page-fade-*`
@@ -70,18 +71,16 @@ Du tar over arbeidet med porteføljesiden min. Les denne instruksjonen, `AGENTS.
 - Caveman-skills er installert (`skills-lock.json`), men brukes ikke med mindre jeg ber om det.
 - Den innebygde nettleseren brukes til verifisering. Claude in Chrome brukes bare når jeg ber om det.
 
-## Status og åpne saker (per 2. november 2026)
+## Status og åpne saker (per 9. desember 2026)
 
-- **Kritisk: produksjonsdeploy.** Siden 13. oktober havner alle Vercel-deployer som *Preview*, også merger til `main` (siste produksjonsdeploy er `620bac6`). Derfor er blant annet `noindex` på case-sidene, UU-fiksene og bryteren for animasjoner **ikke live** på henrikfalck.no. Sjekk med:
-  - `gh api repos/henrikfalck/portfolio/deployments`
-  - `curl -sL https://henrikfalck.no/prosjekter/berg-b | grep robots`
-
-  Sannsynlig årsak er at produksjonsbranchen i Vercel er endret. Jeg må sjekke Settings → Git og/eller velge «Promote to Production» på siste deploy av `main`. Du har ikke tilgang til Vercel.
-- **`dev` mangler commiten med `noindex`/`CASES_PUBLISHED`** (`ab19d3a`, kom inn i `main` via PR #4). Merge `main` inn i `dev` før neste PR.
-- `dev` har én commit (`c50d392 Innhold`) som ikke er i `main`.
-- Ucommittet hos meg: `content/projects/fm-tekst/index.mdx`, der alt-teksten er byttet til en plassholder («[trenger innhold]»). Ikke rør eller commit den uten å spørre.
+- **Domener og branches (Vercel):** `henrikfalck.no` følger branchen `wip-page` og skal fortsette med det. `henrikfalck.vercel.app` står fortsatt på `main`, men skal peke på `dev` (Settings → Domains → Git Branch). Det må gjøres i Vercel-dashbordet, ikke via verktøy. Du har ikke tilgang til Vercel.
+- **`dev` skal ikke merges til `main` ennå.** Jeg venter til flere caser er på plass. Ingen PR uten at jeg ber om det.
+- `main` er allerede merget inn i `dev`.
+- Bildestørrelser: prosjektkort og hero bruker `sizes` fra `src/lib/layout.ts`. Etter endringer i marg, gutter eller maksbredde i `globals.css` må tallene der oppdateres. `images.deviceSizes` i `next.config.ts` har 2560 lagt til.
+- Hero på case-siden er `clamp(640px, 44vw, 1100px)` høy. På mobil er boksen 640 px høy, så brede bilder beskjæres. Ikke sjekket om de blir uskarpe der.
+- Ikke avklart: hva `next build` gjør hvis ingen prosjekter har `case: true` (tom `generateStaticParams`).
+- Tabellen med utmerkelser på SM venter til jeg har innhold å vise.
 - Kjente avvik fra Figma:
-  - MD/SM-kort har faste formater (352/390, 720/380 og 396/320) fordi høydene varierer i Figma.
   - Relaterte kort er 617 px i Figma også på MD/SM.
   - Verdien av Unit/800 på MD er ukjent.
   - CV står i venstre kolonne fordi Utmerkelser er skjult.

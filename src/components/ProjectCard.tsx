@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Media, mediaRatio } from "./Media";
 import { Categories, Tag } from "./Tag";
-import { CASES_PUBLISHED, hasCase, type Project } from "@/lib/projects";
+import { hasCase, type Project } from "@/lib/projects";
 import styles from "./ProjectCard.module.css";
 
 type ProjectCardProps = {
@@ -51,7 +51,7 @@ export function ProjectCard({ project, span, tabletSpan, sizes, priority, isNew 
   const className = styles.card;
   const style = { "--span": span, "--span-md": tabletSpan } as CSSProperties;
 
-  if (!hasCase(project) || !CASES_PUBLISHED) {
+  if (!hasCase(project)) {
     return (
       <div
         className={className}
