@@ -6,8 +6,9 @@ import { mediaPath, mediaUrl } from "@/lib/projects";
 import { Video } from "./Video";
 import styles from "./Media.module.css";
 
-const VIDEO = /\.(mp4|webm|mov)$/i;
+export const VIDEO = /\.(mp4|webm|mov)$/i;
 const UNOPTIMIZED = /\.(gif|svg)$/i;
+const ANIMATED = /\.(gif|mp4|webm|mov)$/i;
 const REMOTE = /^https?:\/\//i;
 
 type MediaProps = {
@@ -26,63 +27,71 @@ type MediaProps = {
   height?: number;
 };
 
-/** Bilde, GIF eller video fra en prosjektmappe */
+/**
+ * Bilde, GIF eller video fra en prosjektmappe.
+ * Har en video eller GIF et reservebilde (<navn>.poster.jpg), vises det når animasjoner er skrudd av.
+ * Uten reservebilde pauses videoen, mens GIF-er spiller videre.
+ */
 export function Media(props: MediaProps) {
   const { slug, src, alt = "", fill, sizes, className, priority } = props;
   const remote = REMOTE.test(src);
   const url = remote ? src : mediaUrl(slug, src);
   const classes = [fill ? styles.fill : styles.natural, className].filter(Boolean).join(" ");
+  const backup = ANIMATED.test(src) ? backupFile(slug, url) : undefined;
+  const animatedClasses = backup ? `${classes} ${styles.animated}` : classes;
 
-  if (VIDEO.test(src)) {
-    // Videoene er dekorative – overskriften ved siden av beskriver prosjektet
-    return <Video className={classes} src={url} poster={posterUrl(slug, url)} />;
-  }
-
-  const unoptimized = UNOPTIMIZED.test(src);
-  const loading = priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {};
-
-  if (fill) {
-    return (
-      <Image
-        className={classes}
-        src={url}
-        alt={alt}
-        fill
-        sizes={sizes}
-        unoptimized={unoptimized}
-        {...loading}
-      />
-    );
-  }
-
-  const { width, height } = remote ? remoteSize(props) : imageSize(readFileSync(mediaPath(slug, src)));
-
-  return (
+  const image = (file: string, fileUrl: string, imageClasses: string, eager?: boolean) => (
     <Image
-      className={classes}
-      src={url}
+      className={imageClasses}
+      src={fileUrl}
       alt={alt}
-      width={width}
-      height={height}
-      sizes={sizes ?? "(max-width: 1023px) 100vw, 1344px"}
-      unoptimized={unoptimized}
-      {...loading}
+      {...(fill ? { fill: true } : mediaSize({ ...props, src: file }))}
+      sizes={sizes ?? (fill ? undefined : "(max-width: 1023px) 100vw, 1344px")}
+      unoptimized={UNOPTIMIZED.test(file)}
+      {...(eager ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
     />
+  );
+
+  const media = VIDEO.test(src) ? (
+    // Videoene er dekorative – overskriften ved siden av beskriver prosjektet
+    <Video className={animatedClasses} src={url} poster={backup && mediaUrl(slug, backup)} preload={backup ? "none" : "metadata"} />
+  ) : (
+    image(src, url, animatedClasses, priority)
+  );
+
+  if (!backup) return media;
+  return (
+    <>
+      {media}
+      {image(backup, mediaUrl(slug, backup), `${classes} ${styles.backup}`)}
+    </>
   );
 }
 
 /**
- * Stillbilde som vises til videoen starter, f.eks. når strømsparing hindrer autoplay.
- * Legg <videonavn>.poster.jpg i prosjektmappen – gjelder også videoer på Vercel Blob.
+ * Stillbilde for en video eller GIF: plakat før videoen starter, og erstatning når animasjoner er av.
+ * Legg <navn>.poster.jpg i prosjektmappen – gjelder også filer på Vercel Blob.
  */
-function posterUrl(slug: string, url: string) {
-  const file = `${path.basename(new URL(url, "http://local").pathname).replace(VIDEO, "")}.poster.jpg`;
-  return existsSync(mediaPath(slug, file)) ? mediaUrl(slug, file) : undefined;
+function backupFile(slug: string, url: string) {
+  const file = `${path.basename(new URL(url, "http://local").pathname).replace(ANIMATED, "")}.poster.jpg`;
+  return existsSync(mediaPath(slug, file)) ? file : undefined;
 }
 
-function remoteSize({ slug, src, width, height }: MediaProps) {
-  if (!width || !height) {
-    throw new Error(`${slug}: eksternt bilde trenger width og height – ${src}`);
+/** Sideforholdet til et bilde, eller til reservebildet hvis det er en video. Ukjent for video uten reservebilde */
+export function mediaRatio({ slug, src, width, height }: Pick<MediaProps, "slug" | "src" | "width" | "height">) {
+  const backup = ANIMATED.test(src) && backupFile(slug, REMOTE.test(src) ? src : mediaUrl(slug, src));
+  const file = backup || (VIDEO.test(src) ? undefined : src);
+  if (!file) return undefined;
+  const size = mediaSize({ slug, src: file, width, height });
+  return `${size.width} / ${size.height}`;
+}
+
+/** Pikselmålene til et bilde: målt fra fila lokalt, ellers fra width/height */
+export function mediaSize({ slug, src, width, height }: Pick<MediaProps, "slug" | "src" | "width" | "height">) {
+  if (width && height) return { width, height };
+  if (!REMOTE.test(src) && !VIDEO.test(src)) {
+    const size = imageSize(readFileSync(mediaPath(slug, src)));
+    return { width: size.width, height: size.height };
   }
-  return { width, height };
+  throw new Error(`${slug}: ${src} trenger width og height`);
 }

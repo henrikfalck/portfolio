@@ -8,7 +8,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--unit-200);
-  padding: var(--unit-250) var(--page-padding);
+  padding: var(--unit-250) var(--page-inline);
 }
 
 .identity,
@@ -85,7 +85,7 @@
 
   .nav {
     position: fixed;
-    left: var(--page-padding);
+    right: var(--page-padding);
     bottom: var(--unit-100);
   }
 }

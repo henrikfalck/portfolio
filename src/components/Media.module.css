@@ -11,3 +11,16 @@
   height: 100%;
   object-fit: cover;
 }
+
+/* Reservebildet bytter plass med video/GIF når animasjoner er av (data-paused, se MotionProvider) */
+.backup {
+  display: none;
+}
+
+:global([data-paused]) .animated {
+  display: none;
+}
+
+:global([data-paused]) .backup {
+  display: block;
+}

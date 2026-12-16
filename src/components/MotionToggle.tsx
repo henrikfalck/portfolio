@@ -18,7 +18,7 @@ export function MotionToggle({ className }: { className?: string }) {
       <span className={styles.track} aria-hidden="true">
         <span className={styles.knob} />
       </span>
-      Skru av animasjoner
+      Skru av animasjoner og video
     </button>
   );
 }

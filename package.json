@@ -2,6 +2,9 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "sync-media": "node scripts/sync-media.mjs",
     "predev": "npm run sync-media",
@@ -17,14 +20,12 @@
     "next-mdx-remote-client": "^2.1.12",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "rehype-unwrap-images": "^1.0.0",
-    "three": "^0.186.1"
+    "rehype-unwrap-images": "^1.0.0"
   },
   "devDependencies": {
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.186.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "typescript": "^5"

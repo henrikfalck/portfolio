@@ -3,7 +3,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--section-gap);
-  padding: var(--unit-500) var(--page-padding) var(--page-padding);
+  padding: var(--unit-500) var(--page-inline) var(--page-padding);
   color: #fff;
 }
 

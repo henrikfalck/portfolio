@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
 import rehypeUnwrapImages from "rehype-unwrap-images";
 import { Media } from "@/components/Media";
 import { getMdxComponents } from "@/components/MdxComponents";
-import { ProjectGrid } from "@/components/ProjectGrid";
-import { CASES_PUBLISHED, getProject, getProjects, getRelatedProjects } from "@/lib/projects";
-import styles from "./page.module.css";
 import { PageTransition } from "@/components/PageTransition";
+import { ProjectGrid } from "@/components/ProjectGrid";
+import { Categories } from "@/components/Tag";
+import { columnSizes } from "@/lib/layout";
+import { META_KEYS, hasCase, getProject, getProjects, getRelatedProjects } from "@/lib/projects";
+import styles from "./page.module.css";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getProjects()
-    .filter((project) => !project.wip)
+    .filter(hasCase)
     .map((project) => ({ slug: project.slug }));
 }
 
@@ -24,53 +27,53 @@ export async function generateMetadata(props: PageProps<"/prosjekter/[slug]">): 
   return {
     title: project.client,
     description: project.intro,
-    // Uferdige case-sider skal ikke dukke opp i søk
-    ...(!CASES_PUBLISHED && { robots: { index: false, follow: false } }),
   };
 }
 
 export default async function CasePage(props: PageProps<"/prosjekter/[slug]">) {
   const { slug } = await props.params;
   const project = getProject(slug);
-  if (!project || project.wip) notFound();
+  if (!project || !hasCase(project)) notFound();
 
   const related = getRelatedProjects(project);
+  const meta = META_KEYS.flatMap((key) => {
+    // String(): YAML leser «År: 2024» som tall
+    const value = String(project.meta?.[key] ?? "").trim();
+    return value && value !== "–" ? [[key, value] as const] : [];
+  });
 
   return (
     <PageTransition>
       <main className={styles.main}>
-        <div className={styles.hero}>
-          <Media
-            slug={slug}
-            src={project.hero ?? project.cover}
-            alt=""
-            fill
-            sizes="100vw"
-            priority
-          />
-        </div>
-
-        <header className={styles.intro}>
-          <div className={styles.text}>
-            {project.tags && project.tags.length > 0 && (
-              <p className={styles.tag}>{project.tags.join(", ")}</p>
-            )}
+        <header className={styles.header}>
+          <div className={`${styles.text} load-in`}>
             <h1 className={styles.title}>{project.client}</h1>
+            <Categories items={project.categories} className={styles.categories} />
             {project.intro && <p className={styles.lead}>{project.intro}</p>}
           </div>
 
-          {project.awards && project.awards.length > 0 && (
-            <section className={styles.awards}>
-              <h2 className={`${styles.label} mono tabular`}>Nominasjoner og priser</h2>
-              <ul className={styles.logos}>
-                {project.awards.map((award) => (
-                  <li key={award.name}>
-                    <Media slug={slug} src={award.logo} alt={award.name} sizes="48px" />
-                  </li>
-                ))}
-              </ul>
-            </section>
+          {meta.length > 0 && (
+            <dl className={`${styles.meta} load-in`} style={{ "--i": 2 } as CSSProperties}>
+              {meta.map(([key, value]) => (
+                <div key={key}>
+                  <dt className="mono">{key}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           )}
+
+          <div className={`${styles.featured} load-in`} style={{ "--i": 3 } as CSSProperties}>
+            <Media
+              slug={slug}
+              src={project.hero ?? project.cover}
+              alt=""
+              fill
+              // Hele innholdsbredden: bildet går ikke ut i kantene
+              sizes={columnSizes([1, 1], [1, 1], [1, 1])}
+              priority
+            />
+          </div>
         </header>
 
         <div className={styles.gallery}>
