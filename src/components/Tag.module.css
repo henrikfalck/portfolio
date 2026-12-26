@@ -4,6 +4,7 @@
   align-items: center;
   padding: var(--unit-50);
   border-radius: var(--radius-tag);
+  font-size: var(--text-sm);
   line-height: 1;
   white-space: nowrap;
 }

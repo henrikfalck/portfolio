@@ -56,7 +56,7 @@ export default async function CasePage(props: PageProps<"/prosjekter/[slug]">) {
             <dl className={`${styles.meta} load-in`} style={{ "--i": 2 } as CSSProperties}>
               {meta.map(([key, value]) => (
                 <div key={key}>
-                  <dt className="mono">{key}</dt>
+                  <dt className="label">{key}</dt>
                   <dd>{value}</dd>
                 </div>
               ))}
