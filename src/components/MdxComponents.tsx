@@ -1,4 +1,5 @@
 import type { MDXComponents } from "next-mdx-remote-client/rsc";
+import { columnSizes } from "@/lib/layout";
 import { Media, VIDEO, mediaSize } from "./Media";
 import styles from "./MdxComponents.module.css";
 
@@ -27,7 +28,7 @@ function Figure({ slug, caption, ...media }: FigureProps) {
       <Media
         slug={slug}
         {...media}
-        sizes={landscape ? "(max-width: 1023px) 100vw, 1344px" : "(max-width: 599px) 100vw, 50vw"}
+        sizes={landscape ? columnSizes([1, 1], [1, 1], [1, 1]) : columnSizes([1, 1], [1, 2], [1, 2])}
       />
       {caption && (
         <figcaption className={styles.caption}>

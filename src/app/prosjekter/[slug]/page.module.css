@@ -53,11 +53,18 @@
 
 .featured {
   position: relative;
-  /* 640 px opp til Figma-bredden, så høyere på brede skjermer så bildet ikke blir en stripe */
-  height: clamp(640px, 44vw, 1100px);
+  /* Sideforholdet settes fra mediet, så ingenting beskjæres. 4/3 for video uten reservebilde */
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--radius-media);
   background: var(--color-secondary);
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--unit-100);
 }
 
 /* To kolonner: liggende bilder spenner over begge (se MdxComponents) */
@@ -86,5 +93,12 @@
 
   .title {
     font-size: var(--unit-600);
+    /* Lange ord (f.eks. «Studentidrettsforbund») deles i stedet for å gi sidelengs scroll */
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

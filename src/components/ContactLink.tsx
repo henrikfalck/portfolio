@@ -33,23 +33,33 @@ export function ContactLink() {
     timer.current = setTimeout(() => setToast(null), TOAST_MS);
   }
 
+  const mailLink = (label: string) => (
+    <a href={`mailto:${EMAIL}`} onClick={() => setToast(null)}>
+      {label}
+    </a>
+  );
+
   async function onClick(event: MouseEvent<HTMLAnchorElement>) {
     if (event.metaKey || event.ctrlKey || matchMedia("(hover: none)").matches) return;
     event.preventDefault();
     clearTimeout(timer.current);
     try {
       await navigator.clipboard.writeText(EMAIL);
-      setToast({ message: `${EMAIL} er kopiert.`, failed: false });
+      setToast({
+        message: (
+          <>
+            {EMAIL} er kopiert. {mailLink("Skriv e-post")}
+          </>
+        ),
+        failed: false,
+      });
       hideLater();
     } catch {
       setToast({
         message: (
           <>
             Kunne ikke kopiere. Send en e-post til{" "}
-            <a href={`mailto:${EMAIL}`} onClick={() => setToast(null)}>
-              {EMAIL}
-            </a>
-            .
+            {mailLink(EMAIL)}.
           </>
         ),
         failed: true,
@@ -63,18 +73,21 @@ export function ContactLink() {
         Kontakt
       </a>
       {isClient &&
-        // Utenfor menyen: backdrop-filter der ville låst position: fixed til pillen
+        // Utenfor menypillen (backdrop-filter der ville låst position: fixed til den), men i
+        // headeren, så lenken i toasten kommer rett etter «Kontakt» med Tab
         createPortal(
           <div
             role="status"
             className={styles.region}
-            // Toasten blir stående så lenge musa er over den
+            // Toasten blir stående så lenge musa er over den eller lenken har fokus
+            onFocus={() => clearTimeout(timer.current)}
+            onBlur={() => toast && !toast.failed && hideLater()}
             onMouseEnter={() => clearTimeout(timer.current)}
             onMouseLeave={() => toast && !toast.failed && hideLater()}
           >
             {toast && <p className={styles.toast}>{toast.message}</p>}
           </div>,
-          document.body,
+          document.querySelector("body > header") ?? document.body,
         )}
     </>
   );

@@ -78,6 +78,20 @@ a.card:focus-visible .description {
   left: var(--unit-100);
 }
 
+.card .openTag {
+  display: none;
+}
+
+/* Uten mus vises ikke «Gå til case» ved pekeren, så kortet sier det selv */
+@media (hover: none), (pointer: coarse) {
+  .card .openTag {
+    display: inline-flex;
+    position: absolute;
+    right: var(--unit-100);
+    bottom: var(--unit-100);
+  }
+}
+
 /* MD: to kolonner */
 @media (max-width: 1023px) {
   .card {

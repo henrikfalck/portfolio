@@ -72,8 +72,9 @@ cover: https://xxxx.public.blob.vercel-storage.com/film.mp4
 <Media src="https://xxxx.public.blob.vercel-storage.com/plakat.jpg" width={2400} height={3000} />
 ```
 
-Video og kort-/hero-bilder fungerer uten mer. Eksterne bilder i galleriet trenger
-`width` og `height` (pikselmålene til originalen), siden de ikke kan måles lokalt.
+Video fungerer uten mer. Eksterne bilder i galleriet trenger `width` og `height`
+(pikselmålene til originalen), siden de ikke kan måles lokalt. Bilder til `cover` og
+`hero` må ligge i prosjektmappen, fordi sideforholdet måles fra fila.
 
 ## Om meg
 
