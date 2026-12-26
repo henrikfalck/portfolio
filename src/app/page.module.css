@@ -16,7 +16,7 @@
 .lead {
   max-width: 75ch;
   font-size: var(--unit-400);
-  line-height: 1.4;
+  line-height: var(--leading-tight);
   letter-spacing: -0.02em;
   text-wrap: balance;
   color: var(--color-black);

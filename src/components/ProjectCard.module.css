@@ -68,6 +68,7 @@ a.card:focus-visible .description {
      kontrast 4,5:1 også over svarte bilder (WCAG 1.4.3) */
   background: rgba(230, 230, 226, 0.7);
   backdrop-filter: blur(2px);
+  font-size: var(--text-sm);
   line-height: 1;
 }
 

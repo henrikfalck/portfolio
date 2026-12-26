@@ -26,10 +26,15 @@
 
   /* Typografi */
   --font-family: var(--font-areal), system-ui, sans-serif;
+  --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-4xl: 2.25rem;
   --text-5xl: 2.75rem;
   --text-6xl: 3rem;
+  --leading-tight: 1.2;
+  --tracking-title: -0.025em;
+  --tracking-lead: -0.01em;
+  --tracking-caps: 0.04em;
 
   /* Layout (Figma: Layout/*). Verdier som skifter per modus (LG/MD/SM) overstyres under. */
   --page-padding: 2rem;
@@ -135,9 +140,11 @@ svg {
   font-feature-settings: "ss04" 1, "ss05" 1, "lnum" 1, "tnum" 1;
 }
 
-/* Små overskrifter, f.eks. «TJENESTER» og «CV» */
+/* Små overskrifter, f.eks. «TJENESTER» og «CV», og feltnavnene i faktaboksen på case-sidene */
 .label {
+  font-size: var(--text-sm);
   line-height: normal;
+  letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
   color: var(--color-navigation);
   font-variation-settings: "MONO" 100;

@@ -13,5 +13,6 @@
   display: flex;
   gap: var(--unit-50);
   opacity: 0.7;
+  font-size: var(--text-sm);
   line-height: 1.5;
 }
