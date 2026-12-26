@@ -17,8 +17,11 @@ const DESKTOP: Record<ProjectSize, number> = { large: 5, medium: 4, small: 3 };
 const TABLET: Record<ProjectSize, number> = { large: 2, medium: 1, small: 1 };
 
 export function ProjectGrid({ projects, title, priorityFirst, newSlug }: ProjectGridProps) {
-  // «Lignende prosjekter» står i to kolonner også på SM
-  const smColumns = title ? 2 : 1;
+  // Ingen kort, ingen overskrift
+  if (projects.length === 0) return null;
+
+  // «Lignende prosjekter» står i to kolonner også på SM, men ett kort alene får hele bredden
+  const smColumns = title && projects.length > 1 ? 2 : 1;
   return (
     <div className={title ? `${styles.grid} ${styles.related}` : styles.grid}>
       {title && <h2 className={styles.title}>{title}</h2>}

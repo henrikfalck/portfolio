@@ -77,7 +77,7 @@ Du tar over arbeidet med porteføljesiden min. Les denne instruksjonen, `AGENTS.
 - **`dev` skal ikke merges til `main` ennå.** Jeg venter til flere caser er på plass. Ingen PR uten at jeg ber om det.
 - `main` er allerede merget inn i `dev`.
 - Bildestørrelser: prosjektkort og hero bruker `sizes` fra `src/lib/layout.ts`. Etter endringer i marg, gutter eller maksbredde i `globals.css` må tallene der oppdateres. `images.deviceSizes` i `next.config.ts` har 2560 lagt til.
-- Hero på case-siden er `clamp(640px, 44vw, 1100px)` høy. På mobil er boksen 640 px høy, så brede bilder beskjæres. Ikke sjekket om de blir uskarpe der.
+- Hero på case-siden følger sideforholdet til mediet (`mediaRatio`) og beskjæres ikke. Et stående hero-bilde blir derfor svært høyt på brede skjermer.
 - Ikke avklart: hva `next build` gjør hvis ingen prosjekter har `case: true` (tom `generateStaticParams`).
 - Tabellen med utmerkelser på SM venter til jeg har innhold å vise.
 - Kjente avvik fra Figma:

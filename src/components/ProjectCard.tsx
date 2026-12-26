@@ -31,6 +31,7 @@ export function ProjectCard({ project, span, tabletSpan, sizes, priority, isNew 
           sizes={sizes}
           priority={priority}
         />
+        {hasCase(project) && <Tag className={styles.openTag}>Se prosjekt</Tag>}
       </div>
       <div className={styles.meta}>
         <div className={styles.heading}>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { imageSize } from "image-size";
+import { columnSizes } from "@/lib/layout";
 import { mediaPath, mediaUrl } from "@/lib/projects";
 import { Video } from "./Video";
 import styles from "./Media.module.css";
@@ -46,7 +47,7 @@ export function Media(props: MediaProps) {
       src={fileUrl}
       alt={alt}
       {...(fill ? { fill: true } : mediaSize({ ...props, src: file }))}
-      sizes={sizes ?? (fill ? undefined : "(max-width: 1023px) 100vw, 1344px")}
+      sizes={sizes ?? (fill ? undefined : columnSizes([1, 1], [1, 1], [1, 1]))}
       unoptimized={UNOPTIMIZED.test(file)}
       {...(eager ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
     />
